@@ -226,8 +226,8 @@ namespace MezunKariyerTakip.Migrations
                         .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("MentorTopics")
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
 
                     b.Property<string>("Phone")
                         .IsRequired()
