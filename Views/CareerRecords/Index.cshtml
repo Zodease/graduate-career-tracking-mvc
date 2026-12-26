@@ -1,0 +1,123 @@
+@model List<CareerRecord>
+@{
+    ViewData["Title"] = "Kariyer Kayıtları";
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <p class="text-muted mb-0">Toplam <strong>@Model.Count</strong> kariyer kaydı listeleniyor.</p>
+    <a asp-action="Create" class="btn btn-navy">
+        <i class="bi bi-plus-circle-fill me-1"></i>Yeni Kariyer Kaydı Ekle
+    </a>
+</div>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Mezun</label>
+                <select name="graduateId" asp-items="ViewBag.Graduates" class="form-select">
+                    <option value="">Tüm Mezunlar</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Şirket</label>
+                <select name="companyId" asp-items="ViewBag.Companies" class="form-select">
+                    <option value="">Tüm Şirketler</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Çalışma Türü</label>
+                <select name="employmentType" class="form-select">
+                    <option value="">Tüm Türler</option>
+                    @foreach (var type in AppConstants.EmploymentTypes)
+                    {
+                        <option value="@type" selected="@((string?)ViewBag.SelectedEmploymentType == type)">@type</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-navy flex-fill" title="Filtrele"><i class="bi bi-search"></i></button>
+                <a asp-action="Index" class="btn btn-outline-secondary" title="Temizle"><i class="bi bi-arrow-counterclockwise"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead>
+                <tr>
+                    <th>Mezun</th>
+                    <th>Şirket</th>
+                    <th>Pozisyon</th>
+                    <th>Çalışma Türü</th>
+                    <th>Tarih Aralığı</th>
+                    <th>Durum</th>
+                    <th class="text-end">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Any())
+                {
+                    foreach (var rec in Model)
+                    {
+                        <tr>
+                            <td>
+                                <a asp-controller="Graduates" asp-action="Details" asp-route-id="@rec.GraduateId" class="fw-semibold text-navy text-decoration-none">
+                                    @rec.Graduate?.FullName
+                                </a>
+                                <div class="small text-muted">@rec.Graduate?.Department</div>
+                            </td>
+                            <td>
+                                <a asp-controller="Companies" asp-action="Details" asp-route-id="@rec.CompanyId" class="text-decoration-none text-dark fw-semibold">
+                                    @rec.Company?.CompanyName
+                                </a>
+                                <div class="small text-muted">@rec.Company?.Sector</div>
+                            </td>
+                            <td>@rec.JobTitle</td>
+                            <td><span class="badge bg-light text-dark border">@rec.EmploymentType</span></td>
+                            <td class="small">
+                                @rec.StartDate.ToString("dd.MM.yyyy") - @(rec.IsCurrentJob ? "Günümüz" : rec.EndDate?.ToString("dd.MM.yyyy") ?? "-")
+                            </td>
+                            <td>
+                                @if (rec.IsCurrentJob)
+                                {
+                                    <span class="badge bg-success">Halen Çalışıyor</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Geçmiş</span>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="Details" asp-route-id="@rec.Id" class="btn btn-sm btn-outline-info" title="Detay">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@rec.Id" class="btn btn-sm btn-outline-primary" title="Düzenle">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger"
+                                        title="Sil"
+                                        data-delete-url="@Url.Action("Delete", "CareerRecords", new { id = rec.Id })"
+                                        data-delete-message="'@rec.Graduate?.FullName - @rec.JobTitle' kariyer kaydını silmek istediğinize emin misiniz?">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center py-5 text-muted">
+                            <i class="bi bi-briefcase fs-2 d-block mb-2"></i>
+                            Kayıt bulunamadı.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

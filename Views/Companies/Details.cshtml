@@ -1,0 +1,109 @@
+@model Company
+@{
+    ViewData["Title"] = "Şirket Detayları";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Listeye Dön
+    </a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-navy">
+        <i class="bi bi-pencil-square me-1"></i>Düzenle
+    </a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header bg-navy text-white">
+                <h5 class="mb-0 fw-bold"><i class="bi bi-building-fill me-2"></i>@Model.CompanyName</h5>
+                <small class="text-white-50">@Model.Sector</small>
+            </div>
+            <div class="card-body">
+                <dl class="row small mb-3">
+                    <dt class="col-4 text-muted">Sektör:</dt>
+                    <dd class="col-8 fw-semibold">@Model.Sector</dd>
+
+                    <dt class="col-4 text-muted">Şehir:</dt>
+                    <dd class="col-8">@Model.City</dd>
+
+                    <dt class="col-4 text-muted">Web Sitesi:</dt>
+                    <dd class="col-8">
+                        @if (!string.IsNullOrWhiteSpace(Model.Website))
+                        {
+                            <a href="@Model.Website" target="_blank" rel="noopener noreferrer">Ziyaret Et <i class="bi bi-box-arrow-up-right"></i></a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">-</span>
+                        }
+                    </dd>
+                </dl>
+                <div class="border-top pt-3">
+                    <div class="small fw-semibold text-muted mb-1">Açıklama</div>
+                    <p class="small text-secondary mb-0">
+                        @(string.IsNullOrWhiteSpace(Model.Description) ? "Açıklama girilmemiş." : Model.Description)
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header">
+                <h6 class="fw-bold text-navy mb-0">
+                    <i class="bi bi-people-fill me-2"></i>Bu Şirketteki Mezun Kariyer Kayıtları (@Model.CareerRecords.Count)
+                </h6>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead>
+                        <tr>
+                            <th>Mezun</th>
+                            <th>Pozisyon</th>
+                            <th>Çalışma Türü</th>
+                            <th>Dönem</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.CareerRecords.Any())
+                        {
+                            foreach (var rec in Model.CareerRecords)
+                            {
+                                <tr>
+                                    <td>
+                                        <a asp-controller="Graduates" asp-action="Details" asp-route-id="@rec.GraduateId" class="fw-semibold text-navy text-decoration-none">
+                                            @rec.Graduate?.FullName
+                                        </a>
+                                        <div class="small text-muted">@rec.Graduate?.Department</div>
+                                    </td>
+                                    <td>@rec.JobTitle</td>
+                                    <td>@rec.EmploymentType</td>
+                                    <td class="small">@rec.StartDate.ToString("MM.yyyy") - @(rec.IsCurrentJob ? "Günümüz" : rec.EndDate?.ToString("MM.yyyy") ?? "-")</td>
+                                    <td>
+                                        @if (rec.IsCurrentJob)
+                                        {
+                                            <span class="badge bg-success">Aktif</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-light text-dark border">Geçmiş</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="5" class="text-center text-muted py-4">Bu şirkete ait kariyer kaydı bulunmuyor.</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

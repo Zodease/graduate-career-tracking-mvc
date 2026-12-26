@@ -1,0 +1,179 @@
+@model GraduatePortalViewModel
+@{
+    ViewData["Title"] = "Mezun Kariyer Panelim";
+    var grad = Model.Graduate;
+}
+
+<!-- Üst Özet Kartları -->
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Bölüm &amp; Mezuniyet</div>
+                    <div class="fw-bold text-navy fs-5">@grad.Department</div>
+                    <div class="small text-muted mt-1">@grad.GraduationYear Mezunu &bull; No: @grad.StudentNumber</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card accent-success">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Mevcut Çalışılan Şirket</div>
+                    @if (Model.CurrentCareer?.Company != null)
+                    {
+                        <div class="fw-bold text-navy fs-5">@Model.CurrentCareer.Company.CompanyName</div>
+                        <div class="small text-success fw-semibold mt-1">@Model.CurrentCareer.JobTitle</div>
+                    }
+                    else
+                    {
+                        <div class="fw-bold text-secondary fs-5">Aktif Şirket Kaydı Yok</div>
+                        <div class="small text-muted mt-1">Yeni kariyer kaydı ekleyebilirsiniz.</div>
+                    }
+                </div>
+                <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-building-fill"></i></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="stat-card accent-info">
+            <div class="stat-label">İstihdam Durumu</div>
+            <div class="d-flex align-items-center justify-content-between mb-2">
+                <span class="badge fs-6 @(grad.EmploymentStatus == "Çalışıyor" ? "bg-success" : grad.EmploymentStatus == "İş Arıyor" ? "bg-warning text-dark" : "bg-info text-dark")">
+                    @grad.EmploymentStatus
+                </span>
+            </div>
+            <form asp-action="UpdateEmploymentStatus" method="post" class="d-flex gap-2">
+                @Html.AntiForgeryToken()
+                <select name="employmentStatus" class="form-select form-select-sm">
+                    @foreach (var status in AppConstants.EmploymentStatuses)
+                    {
+                        <option value="@status" selected="@(grad.EmploymentStatus == status)">@status</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-sm btn-navy text-nowrap">Güncelle</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <!-- Kişisel Profil Bilgileri -->
+    <div class="col-lg-4">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0"><i class="bi bi-person-circle me-2"></i>Kişisel Profilim</h6>
+                <a asp-action="EditProfile" class="btn btn-sm btn-outline-navy">
+                    <i class="bi bi-pencil me-1"></i>Düzenle
+                </a>
+            </div>
+            <div class="card-body">
+                <div class="mb-3 pb-3 border-bottom">
+                    <h5 class="fw-bold text-navy mb-0">@grad.FullName</h5>
+                    <small class="text-muted">@grad.Email</small>
+                </div>
+
+                <dl class="row small mb-0">
+                    <dt class="col-5 text-muted">Öğrenci No:</dt>
+                    <dd class="col-7 fw-semibold">@grad.StudentNumber</dd>
+
+                    <dt class="col-5 text-muted">Bölüm:</dt>
+                    <dd class="col-7">@grad.Department</dd>
+
+                    <dt class="col-5 text-muted">Mezuniyet Yılı:</dt>
+                    <dd class="col-7">@grad.GraduationYear</dd>
+
+                    <dt class="col-5 text-muted">Telefon:</dt>
+                    <dd class="col-7">@grad.Phone</dd>
+
+                    <dt class="col-5 text-muted">Şehir:</dt>
+                    <dd class="col-7">@grad.City</dd>
+
+                    <dt class="col-5 text-muted">LinkedIn:</dt>
+                    <dd class="col-7">
+                        @if (!string.IsNullOrWhiteSpace(grad.LinkedInUrl))
+                        {
+                            <a href="@grad.LinkedInUrl" target="_blank" rel="noopener noreferrer">Profili Aç <i class="bi bi-box-arrow-up-right"></i></a>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Eklenmemiş</span>
+                        }
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+
+    <!-- Kariyer Geçmişi -->
+    <div class="col-lg-8">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">
+                    <i class="bi bi-briefcase-fill me-2"></i>Kariyer Geçmişim (@Model.CareerHistory.Count)
+                </h6>
+                <a asp-action="AddCareer" class="btn btn-sm btn-navy">
+                    <i class="bi bi-plus-lg me-1"></i>Kariyer Kaydı Ekle
+                </a>
+            </div>
+            <div class="card-body">
+                @if (Model.CareerHistory.Any())
+                {
+                    foreach (var rec in Model.CareerHistory)
+                    {
+                        <div class="career-timeline-item @(rec.IsCurrentJob ? "is-current" : "")">
+                            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                                <div>
+                                    <h6 class="fw-bold text-navy mb-1">@rec.JobTitle</h6>
+                                    <div class="small text-muted">
+                                        <i class="bi bi-building me-1"></i><strong>@rec.Company?.CompanyName</strong>
+                                        (@rec.Company?.Sector - @rec.Company?.City)
+                                        &bull; <span class="badge bg-light text-dark border">@rec.EmploymentType</span>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    @if (rec.IsCurrentJob)
+                                    {
+                                        <span class="badge bg-success">Halen Çalışıyorum</span>
+                                    }
+                                    <div class="small text-muted mt-1">
+                                        @rec.StartDate.ToString("dd.MM.yyyy") - @(rec.IsCurrentJob ? "Günümüz" : rec.EndDate?.ToString("dd.MM.yyyy") ?? "-")
+                                    </div>
+                                </div>
+                            </div>
+
+                            @if (!string.IsNullOrWhiteSpace(rec.Description))
+                            {
+                                <p class="small text-secondary mt-2 mb-2">@rec.Description</p>
+                            }
+
+                            <div class="d-flex gap-2 mt-2">
+                                <a asp-action="EditCareer" asp-route-id="@rec.Id" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-pencil me-1"></i>Düzenle
+                                </a>
+                                <button type="button"
+                                        class="btn btn-sm btn-outline-danger"
+                                        data-delete-url="@Url.Action("DeleteCareer", "GraduatePortal", new { id = rec.Id })"
+                                        data-delete-message="'@rec.JobTitle (@rec.Company?.CompanyName)' kariyer kaydınızı silmek istediğinize emin misiniz?">
+                                    <i class="bi bi-trash me-1"></i>Sil
+                                </button>
+                            </div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <div class="text-center text-muted py-5">
+                        <i class="bi bi-briefcase fs-2 d-block mb-2"></i>
+                        Henüz kariyer kaydı eklemediniz. İlk iş deneyiminizi eklemek için yukarıdaki butonu kullanabilirsiniz.
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

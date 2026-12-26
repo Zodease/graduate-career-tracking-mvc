@@ -1,0 +1,162 @@
+@model JobPostingIndexViewModel
+@{
+    ViewData["Title"] = "İş & Staj İlanları";
+    var isAdmin = User.IsInRole(AppConstants.RoleAdmin);
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+    <p class="text-muted mb-0">Toplam <strong>@Model.Postings.Count</strong> ilan listeleniyor.</p>
+    @if (isAdmin)
+    {
+        <a asp-action="Create" class="btn btn-navy">
+            <i class="bi bi-plus-circle me-1"></i>Yeni İlan Yayınla
+        </a>
+    }
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">
+        <h6 class="fw-bold text-navy mb-0"><i class="bi bi-funnel-fill me-2"></i>İlan Filtrele</h6>
+    </div>
+    <div class="card-body">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label small fw-semibold">Anahtar Kelime / Şirket</label>
+                <input type="text" name="searchTerm" value="@Model.SearchTerm" class="form-control" placeholder="Pozisyon veya şirket ara..." />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label small fw-semibold">Bölüm</label>
+                <select name="department" class="form-select">
+                    <option value="">Tüm Bölümler</option>
+                    @foreach (var dept in AppConstants.Departments)
+                    {
+                        <option value="@dept" selected="@(Model.Department == dept)">@dept</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold">Çalışma Şekli</label>
+                <select name="employmentType" class="form-select">
+                    <option value="">Tümü</option>
+                    @foreach (var t in AppConstants.EmploymentTypes)
+                    {
+                        <option value="@t" selected="@(Model.EmploymentType == t)">@t</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label small fw-semibold">Şehir</label>
+                <select name="city" class="form-select">
+                    <option value="">Tümü</option>
+                    @foreach (var c in AppConstants.TurkishCities)
+                    {
+                        <option value="@c" selected="@(Model.City == c)">@c</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-1 d-flex gap-1">
+                <button type="submit" class="btn btn-navy flex-fill" title="Filtrele"><i class="bi bi-search"></i></button>
+                <a asp-action="Index" class="btn btn-outline-secondary" title="Temizle"><i class="bi bi-arrow-counterclockwise"></i></a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@if (Model.Postings.Any())
+{
+    <div class="row g-4">
+        @foreach (var job in Model.Postings)
+        {
+            var hasApplied = Model.AppliedPostingIds.Contains(job.Id);
+            <div class="col-lg-6">
+                <div class="card h-100 @(!job.IsActive ? "opacity-75" : "")">
+                    <div class="card-header d-flex justify-content-between align-items-start gap-2">
+                        <div>
+                            <h6 class="fw-bold text-navy mb-1">@job.Title</h6>
+                            <div class="small text-muted">
+                                <i class="bi bi-building me-1"></i><strong>@job.Company?.CompanyName</strong>
+                                <span class="mx-1">•</span>
+                                <i class="bi bi-geo-alt me-1"></i>@job.City
+                            </div>
+                        </div>
+                        <div class="d-flex flex-wrap gap-1">
+                            <span class="badge bg-navy">@job.EmploymentType</span>
+                            @if (!job.IsActive)
+                            {
+                                <span class="badge bg-secondary">Pasif</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column">
+                        @if (!string.IsNullOrWhiteSpace(job.Department))
+                        {
+                            <div class="mb-2">
+                                <span class="badge bg-light text-dark border"><i class="bi bi-mortarboard me-1"></i>@job.Department</span>
+                            </div>
+                        }
+                        <p class="text-secondary small flex-grow-1 mb-3">@job.Description</p>
+
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2 border-top">
+                            <small class="text-muted">
+                                <i class="bi bi-clock me-1"></i>@job.CreatedAt.ToLocalTime().ToString("dd.MM.yyyy")
+                            </small>
+
+                            @if (isAdmin)
+                            {
+                                <div class="d-flex flex-wrap gap-1">
+                                    <a asp-action="Applications" asp-route-id="@job.Id" class="btn btn-sm btn-outline-info">
+                                        <i class="bi bi-people me-1"></i>Başvurular (@job.Applications.Count)
+                                    </a>
+                                    <form asp-action="ToggleStatus" asp-route-id="@job.Id" method="post" class="m-0">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-sm btn-outline-secondary">
+                                            @(job.IsActive ? "Pasife Al" : "Yayınla")
+                                        </button>
+                                    </form>
+                                    <button type="button" class="btn btn-sm btn-outline-danger"
+                                            data-delete-url="@Url.Action("Delete", "JobPostings", new { id = job.Id })"
+                                            data-delete-message="'@job.Title' ilanını silmek istediğinize emin misiniz?">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="d-flex align-items-center gap-2">
+                                    @if (!string.IsNullOrWhiteSpace(job.ApplicationUrl))
+                                    {
+                                        <a href="@job.ApplicationUrl" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-navy">
+                                            İlan Linki <i class="bi bi-box-arrow-up-right"></i>
+                                        </a>
+                                    }
+                                    @if (hasApplied)
+                                    {
+                                        <span class="badge bg-success py-2 px-3"><i class="bi bi-check-circle me-1"></i>Başvuruldu</span>
+                                    }
+                                    else
+                                    {
+                                        <form asp-action="Apply" asp-route-id="@job.Id" method="post" class="m-0">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-sm btn-navy">
+                                                <i class="bi bi-send me-1"></i>Başvur
+                                            </button>
+                                        </form>
+                                    }
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="card">
+        <div class="card-body text-center py-5 text-muted">
+            <i class="bi bi-briefcase fs-2 d-block mb-2"></i>
+            Kriterlere uygun aktif ilan bulunamadı.
+        </div>
+    </div>
+}

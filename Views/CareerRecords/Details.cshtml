@@ -1,0 +1,49 @@
+@model CareerRecord
+@{
+    ViewData["Title"] = "Kariyer Kaydı Detayı";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="bi bi-arrow-left me-1"></i>Listeye Dön
+    </a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-navy">
+        <i class="bi bi-pencil-square me-1"></i>Düzenle
+    </a>
+</div>
+
+<div class="card mx-auto" style="max-width: 750px;">
+    <div class="card-header bg-navy text-white">
+        <h5 class="mb-0 fw-bold">@Model.JobTitle</h5>
+        <small class="text-white-50">@Model.Company?.CompanyName</small>
+    </div>
+    <div class="card-body p-4">
+        <dl class="row mb-0">
+            <dt class="col-sm-4 text-muted">Mezun:</dt>
+            <dd class="col-sm-8 fw-semibold">
+                <a asp-controller="Graduates" asp-action="Details" asp-route-id="@Model.GraduateId" class="text-navy text-decoration-none">
+                    @Model.Graduate?.FullName (@Model.Graduate?.StudentNumber)
+                </a>
+            </dd>
+
+            <dt class="col-sm-4 text-muted">Şirket:</dt>
+            <dd class="col-sm-8 fw-semibold">
+                <a asp-controller="Companies" asp-action="Details" asp-route-id="@Model.CompanyId" class="text-navy text-decoration-none">
+                    @Model.Company?.CompanyName (@Model.Company?.Sector)
+                </a>
+            </dd>
+
+            <dt class="col-sm-4 text-muted">Çalışma Türü:</dt>
+            <dd class="col-sm-8">@Model.EmploymentType</dd>
+
+            <dt class="col-sm-4 text-muted">Başlangıç Tarihi:</dt>
+            <dd class="col-sm-8">@Model.StartDate.ToString("dd.MM.yyyy")</dd>
+
+            <dt class="col-sm-4 text-muted">Bitiş Tarihi:</dt>
+            <dd class="col-sm-8">@(Model.IsCurrentJob ? "Halen Çalışıyor" : Model.EndDate?.ToString("dd.MM.yyyy") ?? "-")</dd>
+
+            <dt class="col-sm-4 text-muted">Açıklama:</dt>
+            <dd class="col-sm-8">@(string.IsNullOrWhiteSpace(Model.Description) ? "-" : Model.Description)</dd>
+        </dl>
+    </div>
+</div>

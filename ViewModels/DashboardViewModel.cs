@@ -1,0 +1,33 @@
+using MezunKariyerTakip.Models;
+
+namespace MezunKariyerTakip.ViewModels;
+
+/// <summary>
+/// Admin Dashboard istatistik ve grafik verileri modeli.
+/// </summary>
+public class DashboardViewModel
+{
+    public int TotalGraduates { get; set; }
+    public int TotalCompanies { get; set; }
+    public int TotalCareerRecords { get; set; }
+    public int EmployedGraduates { get; set; }
+    public int JobSeekingGraduates { get; set; }
+    public double EmploymentRate { get; set; }
+
+    // Chart.js grafik verileri
+    public List<string> DepartmentLabels { get; set; } = new();
+    public List<int> DepartmentCounts { get; set; } = new();
+
+    public List<string> SectorLabels { get; set; } = new();
+    public List<int> SectorCounts { get; set; } = new();
+
+    public List<string> YearLabels { get; set; } = new();
+    public List<int> YearCounts { get; set; } = new();
+
+    public List<string> StatusLabels { get; set; } = new();
+    public List<int> StatusCounts { get; set; } = new();
+
+    // Son eklenen kayıtlar
+    public List<Graduate> RecentGraduates { get; set; } = new();
+    public List<CareerRecord> RecentCareerRecords { get; set; } = new();
+}

@@ -1,0 +1,404 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Yap";
+    var selectedRole = Model.SelectedRole;
+    var isAdminRole = selectedRole == AppConstants.RoleAdmin;
+    var isMezunRole = selectedRole == AppConstants.RoleMezun;
+    var hasSelectedRole = isAdminRole || isMezunRole;
+}
+
+<div class="container">
+    <div class="login-portal-shell">
+        <div class="card login-portal-card border-0">
+            <div class="auth-card-header">
+                <div class="auth-crest">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+                <h4 class="fw-bold mb-1">Mezun ve Kariyer Takip Sistemi</h4>
+                <p class="mb-0 small text-white-50">Üniversite Mezun Bilgi ve İstihdam Portalı</p>
+            </div>
+
+            <div class="auth-form-pane">
+                <!-- Adım 1: Modern Giriş Türü Seçim Ekranı -->
+                <div id="roleSelectionStep" class="auth-step-animate @(hasSelectedRole ? "d-none" : "")">
+                    <div class="text-center mb-4">
+                        <span class="auth-eyebrow auth-eyebrow-navy mb-2">
+                            <i class="bi bi-grid-fill"></i>Giriş Portalı Seçimi
+                        </span>
+                        <h4 class="fw-bold text-navy mb-1">Nasıl giriş yapmak istersiniz?</h4>
+                        <p class="text-secondary small mb-0">
+                            Hesap türünüze uygun giriş seçeneğini belirleyin.
+                        </p>
+                    </div>
+
+                    @if (!hasSelectedRole && !ViewData.ModelState.IsValid)
+                    {
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small border-0 shadow-sm mb-3" role="alert"></div>
+                    }
+
+                    <div class="role-choice-grid mb-3">
+                        <button type="button"
+                                class="role-choice-card role-admin-card"
+                                data-role="@AppConstants.RoleAdmin"
+                                aria-label="Admin Girişi seç">
+                            <span class="role-choice-icon">
+                                <i class="bi bi-shield-lock-fill"></i>
+                            </span>
+                            <span class="flex-grow-1">
+                                <span class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                                    <span class="fw-bold text-dark fs-6">Admin Girişi</span>
+                                    <span class="badge rounded-pill role-badge-admin">Yönetici Paneli</span>
+                                </span>
+                                <span class="d-block text-secondary small">
+                                    Mezun, şirket ve kariyer kayıtlarını yönetin.
+                                </span>
+                            </span>
+                            <span class="role-choice-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </button>
+
+                        <button type="button"
+                                class="role-choice-card role-user-card"
+                                data-role="@AppConstants.RoleMezun"
+                                aria-label="Kullanıcı Girişi seç">
+                            <span class="role-choice-icon">
+                                <i class="bi bi-person-badge-fill"></i>
+                            </span>
+                            <span class="flex-grow-1">
+                                <span class="d-flex align-items-center flex-wrap gap-2 mb-1">
+                                    <span class="fw-bold text-dark fs-6">Kullanıcı Girişi</span>
+                                    <span class="badge rounded-pill role-badge-user">Mezun Portalı</span>
+                                </span>
+                                <span class="d-block text-secondary small">
+                                    Profil bilgilerinizi ve kariyer geçmişinizi yönetin.
+                                </span>
+                            </span>
+                            <span class="role-choice-arrow">
+                                <i class="bi bi-arrow-right"></i>
+                            </span>
+                        </button>
+                    </div>
+
+                    <div class="auth-register-prompt d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                        <span class="text-secondary">
+                            <i class="bi bi-person-plus-fill text-primary me-1"></i>Mezun hesabınız yok mu?
+                        </span>
+                        <a asp-action="Register" class="fw-semibold text-decoration-none">
+                            Kullanıcı Kaydı Oluştur <i class="bi bi-arrow-right-short"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Adım 2: Seçilen Role Göre Giriş Formu -->
+                <div id="loginFormStep" class="auth-step-animate @(hasSelectedRole ? "" : "d-none")">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                        <button type="button" id="backToSelectionBtn" class="btn btn-link btn-sm text-decoration-none text-secondary px-0 fw-semibold">
+                            <i class="bi bi-arrow-left me-1"></i>Giriş Türünü Değiştir
+                        </button>
+
+                        <div class="role-segmented-control" role="tablist" aria-label="Giriş Türü">
+                            <button type="button"
+                                    class="segment-btn @(isAdminRole ? "active" : "")"
+                                    data-switch-role="@AppConstants.RoleAdmin"
+                                    role="tab"
+                                    aria-selected="@(isAdminRole ? "true" : "false")">
+                                <i class="bi bi-shield-lock-fill me-1"></i>Admin
+                            </button>
+                            <button type="button"
+                                    class="segment-btn @(isMezunRole ? "active" : "")"
+                                    data-switch-role="@AppConstants.RoleMezun"
+                                    role="tab"
+                                    aria-selected="@(isMezunRole ? "true" : "false")">
+                                <i class="bi bi-person-badge-fill me-1"></i>Kullanıcı
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Yalnızca Kullanıcı modunda görünen Giriş / Kayıt Ol seçimi -->
+                    <div id="userActionTabs" class="user-subtabs mb-3 @(isMezunRole ? "" : "d-none")">
+                        <span class="user-subtab active" aria-current="page">
+                            <i class="bi bi-box-arrow-in-right me-1"></i>Giriş Yap
+                        </span>
+                        <a asp-action="Register" class="user-subtab">
+                            <i class="bi bi-person-plus me-1"></i>Kayıt Ol
+                        </a>
+                    </div>
+
+                    <div id="selectedRoleBanner" class="selected-role-banner @(isMezunRole ? "theme-user" : "theme-admin") mb-4">
+                        <span class="selected-role-banner-icon">
+                            <i id="selectedRoleIcon" class="bi @(isMezunRole ? "bi-person-badge-fill" : "bi-shield-lock-fill")"></i>
+                        </span>
+                        <div>
+                            <h5 id="selectedRoleTitle" class="fw-bold mb-0 text-navy">
+                                @(isMezunRole ? "Kullanıcı Girişi" : "Admin Girişi")
+                            </h5>
+                            <p id="selectedRoleSubtitle" class="mb-0 small text-secondary">
+                                @(isMezunRole ? "Mezun hesabı ile kişisel kariyer portalınıza erişin" : "Yönetici hesabı ile yönetim paneline erişin")
+                            </p>
+                        </div>
+                    </div>
+
+                    <form asp-action="Login" method="post" id="loginForm" novalidate>
+                        <input type="hidden" asp-for="ReturnUrl" />
+                        <input type="hidden" asp-for="SelectedRole" id="selectedRoleInput" />
+
+                        @if (hasSelectedRole && !ViewData.ModelState.IsValid)
+                        {
+                            <div id="loginValidationAlert" asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small border-0 shadow-sm mb-3" role="alert"></div>
+                        }
+
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label fw-semibold small text-dark"></label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                                <input asp-for="Email"
+                                       class="form-control"
+                                       placeholder="@(isMezunRole ? "ornek@mezun.edu.tr" : "admin@universite.edu.tr")"
+                                       autocomplete="username" />
+                            </div>
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label fw-semibold small text-dark"></label>
+                            <div class="input-group auth-input-group">
+                                <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                                <input asp-for="Password"
+                                       class="form-control"
+                                       placeholder="Şifrenizi giriniz"
+                                       autocomplete="current-password" />
+                                <button type="button"
+                                        id="togglePasswordBtn"
+                                        class="input-group-text bg-white border-start-0"
+                                        aria-label="Şifreyi göster"
+                                        aria-pressed="false"
+                                        style="cursor: pointer;">
+                                    <i id="togglePasswordIcon" class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <div class="d-flex align-items-center justify-content-between mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input" />
+                                <label asp-for="RememberMe" class="form-check-label small text-secondary"></label>
+                            </div>
+                        </div>
+
+                        <button type="submit"
+                                id="loginSubmitBtn"
+                                class="btn @(isMezunRole ? "btn-user-portal" : "btn-navy") w-100 py-2 fw-semibold shadow-sm">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>
+                            <span id="loginSubmitText">@(isMezunRole ? "Kullanıcı Portalına Giriş Yap" : "Admin Paneline Giriş Yap")</span>
+                        </button>
+                    </form>
+
+                    <!-- Yalnızca Admin modunda görünen örnek giriş -->
+                    <div id="adminDemoBox" class="demo-account-box mt-4 @(isAdminRole ? "" : "d-none")">
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 small">
+                            <div>
+                                <div class="fw-semibold text-navy mb-1">
+                                    <i class="bi bi-key-fill me-1"></i>Örnek Admin Hesabı
+                                </div>
+                                <div class="text-secondary">
+                                    <code>admin@universite.edu.tr</code>
+                                    <span class="mx-1">/</span>
+                                    <code>Admin123!</code>
+                                </div>
+                            </div>
+                            <button type="button" id="fillDemoCredentialsBtn" class="btn btn-sm btn-outline-secondary">
+                                <i class="bi bi-magic me-1"></i>Bilgileri Doldur
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Yalnızca Kullanıcı modunda görünen kayıt yönlendirmesi -->
+                    <div id="userRegisterFooter" class="text-center mt-4 pt-3 border-top small text-secondary @(isMezunRole ? "" : "d-none")">
+                        Henüz mezun hesabınız yok mu?
+                        <a asp-action="Register" class="fw-semibold text-decoration-none ms-1">Kullanıcı Kaydı Oluştur</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const adminDemoEmail = "admin@universite.edu.tr";
+            const adminDemoPassword = "Admin123!";
+
+            const roleConfig = {
+                "@AppConstants.RoleAdmin": {
+                    title: "Admin Girişi",
+                    subtitle: "Yönetici hesabı ile yönetim paneline erişin",
+                    iconClass: "bi-shield-lock-fill",
+                    bannerTheme: "theme-admin",
+                    buttonClass: "btn-navy",
+                    buttonText: "Admin Paneline Giriş Yap",
+                    emailPlaceholder: "admin@universite.edu.tr"
+                },
+                "@AppConstants.RoleMezun": {
+                    title: "Kullanıcı Girişi",
+                    subtitle: "Mezun hesabı ile kişisel kariyer portalınıza erişin",
+                    iconClass: "bi-person-badge-fill",
+                    bannerTheme: "theme-user",
+                    buttonClass: "btn-user-portal",
+                    buttonText: "Kullanıcı Portalına Giriş Yap",
+                    emailPlaceholder: "ornek@mezun.edu.tr"
+                }
+            };
+
+            const selectionStep = document.getElementById("roleSelectionStep");
+            const formStep = document.getElementById("loginFormStep");
+            const selectedRoleInput = document.getElementById("selectedRoleInput");
+            const backBtn = document.getElementById("backToSelectionBtn");
+            const roleBanner = document.getElementById("selectedRoleBanner");
+            const roleIcon = document.getElementById("selectedRoleIcon");
+            const roleTitle = document.getElementById("selectedRoleTitle");
+            const roleSubtitle = document.getElementById("selectedRoleSubtitle");
+            const submitBtn = document.getElementById("loginSubmitBtn");
+            const submitText = document.getElementById("loginSubmitText");
+            const emailInput = document.getElementById("Email");
+            const passwordInput = document.getElementById("Password");
+            const adminDemoBox = document.getElementById("adminDemoBox");
+            const userActionTabs = document.getElementById("userActionTabs");
+            const userRegisterFooter = document.getElementById("userRegisterFooter");
+            const fillDemoBtn = document.getElementById("fillDemoCredentialsBtn");
+            const togglePasswordBtn = document.getElementById("togglePasswordBtn");
+            const togglePasswordIcon = document.getElementById("togglePasswordIcon");
+
+            function replayAnimation(element) {
+                element.classList.remove("auth-step-animate");
+                void element.offsetWidth;
+                element.classList.add("auth-step-animate");
+            }
+
+            function clearValidationMessages() {
+                const serverAlert = document.getElementById("loginValidationAlert");
+                if (serverAlert) {
+                    serverAlert.classList.add("d-none");
+                }
+                document.querySelectorAll("#loginForm [data-valmsg-for]").forEach(function (span) {
+                    span.textContent = "";
+                    span.classList.remove("field-validation-error");
+                    span.classList.add("field-validation-valid");
+                });
+                document.querySelectorAll("#loginForm .input-validation-error").forEach(function (input) {
+                    input.classList.remove("input-validation-error");
+                });
+            }
+
+            function selectRole(role, options) {
+                const config = roleConfig[role];
+                if (!config) return;
+
+                const opts = options || {};
+                const previousRole = selectedRoleInput.value;
+                selectedRoleInput.value = role;
+
+                const isAdmin = role === "@AppConstants.RoleAdmin";
+                if (!isAdmin && previousRole === "@AppConstants.RoleAdmin" &&
+                    emailInput && emailInput.value === adminDemoEmail) {
+                    emailInput.value = "";
+                    if (passwordInput) passwordInput.value = "";
+                }
+
+                roleBanner.classList.remove("theme-admin", "theme-user");
+                roleBanner.classList.add(config.bannerTheme);
+
+                roleIcon.className = "bi " + config.iconClass;
+                roleTitle.textContent = config.title;
+                roleSubtitle.textContent = config.subtitle;
+
+                submitBtn.classList.remove("btn-navy", "btn-user-portal");
+                submitBtn.classList.add(config.buttonClass);
+                submitText.textContent = config.buttonText;
+
+                if (emailInput) {
+                    emailInput.placeholder = config.emailPlaceholder;
+                }
+
+                if (adminDemoBox) adminDemoBox.classList.toggle("d-none", !isAdmin);
+                if (userActionTabs) userActionTabs.classList.toggle("d-none", isAdmin);
+                if (userRegisterFooter) userRegisterFooter.classList.toggle("d-none", isAdmin);
+
+                document.querySelectorAll("[data-switch-role]").forEach(function (btn) {
+                    const isActive = btn.getAttribute("data-switch-role") === role;
+                    btn.classList.toggle("active", isActive);
+                    btn.setAttribute("aria-selected", isActive ? "true" : "false");
+                });
+
+                if (opts.clearErrors) {
+                    clearValidationMessages();
+                }
+
+                if (formStep.classList.contains("d-none")) {
+                    selectionStep.classList.add("d-none");
+                    formStep.classList.remove("d-none");
+                    replayAnimation(formStep);
+                }
+
+                if (opts.focusEmail && emailInput) {
+                    emailInput.focus();
+                }
+            }
+
+            document.querySelectorAll("[data-role]").forEach(function (card) {
+                card.addEventListener("click", function () {
+                    const role = card.getAttribute("data-role");
+                    selectRole(role, { focusEmail: true, clearErrors: true });
+                });
+            });
+
+            document.querySelectorAll("[data-switch-role]").forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const role = btn.getAttribute("data-switch-role");
+                    if (selectedRoleInput.value !== role) {
+                        selectRole(role, { focusEmail: false, clearErrors: true });
+                    }
+                });
+            });
+
+            if (backBtn) {
+                backBtn.addEventListener("click", function () {
+                    selectedRoleInput.value = "";
+                    clearValidationMessages();
+                    formStep.classList.add("d-none");
+                    selectionStep.classList.remove("d-none");
+                    replayAnimation(selectionStep);
+                });
+            }
+
+            if (togglePasswordBtn && passwordInput && togglePasswordIcon) {
+                togglePasswordBtn.addEventListener("click", function () {
+                    const isHidden = passwordInput.type === "password";
+                    passwordInput.type = isHidden ? "text" : "password";
+                    togglePasswordIcon.className = isHidden ? "bi bi-eye-slash" : "bi bi-eye";
+                    togglePasswordBtn.setAttribute("aria-pressed", isHidden ? "true" : "false");
+                    togglePasswordBtn.setAttribute("aria-label", isHidden ? "Şifreyi gizle" : "Şifreyi göster");
+                });
+            }
+
+            if (fillDemoBtn) {
+                fillDemoBtn.addEventListener("click", function () {
+                    if (selectedRoleInput.value !== "@AppConstants.RoleAdmin") return;
+                    if (!emailInput || !passwordInput) return;
+
+                    emailInput.value = adminDemoEmail;
+                    passwordInput.value = adminDemoPassword;
+                    clearValidationMessages();
+
+                    if (window.jQuery && $.validator) {
+                        $(emailInput).valid();
+                        $(passwordInput).valid();
+                    }
+                });
+            }
+        })();
+    </script>
+}

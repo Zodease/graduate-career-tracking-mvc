@@ -1,0 +1,255 @@
+@using System.Text.Json
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Yönetim Paneli (Dashboard)";
+
+    var chartPayload = JsonSerializer.Serialize(new
+    {
+        departmentLabels = Model.DepartmentLabels,
+        departmentCounts = Model.DepartmentCounts,
+        sectorLabels = Model.SectorLabels,
+        sectorCounts = Model.SectorCounts,
+        yearLabels = Model.YearLabels,
+        yearCounts = Model.YearCounts,
+        statusLabels = Model.StatusLabels,
+        statusCounts = Model.StatusCounts
+    });
+}
+
+<!-- İstatistik Kartları -->
+<div class="row g-3 mb-4">
+    <div class="col-12 col-sm-6 col-xl-4 col-xxl-2">
+        <div class="stat-card">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Toplam Mezun</div>
+                    <div class="stat-value">@Model.TotalGraduates</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-mortarboard-fill"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4 col-xxl-2">
+        <div class="stat-card accent-primary">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Toplam Şirket</div>
+                    <div class="stat-value">@Model.TotalCompanies</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-building-fill"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4 col-xxl-2">
+        <div class="stat-card accent-info">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Kariyer Kaydı</div>
+                    <div class="stat-value">@Model.TotalCareerRecords</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-briefcase-fill"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4 col-xxl-2">
+        <div class="stat-card accent-success">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">Çalışan Mezun</div>
+                    <div class="stat-value text-success">@Model.EmployedGraduates</div>
+                </div>
+                <div class="stat-icon bg-success-subtle text-success"><i class="bi bi-person-check-fill"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4 col-xxl-2">
+        <div class="stat-card accent-warning">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">İş Arayan Mezun</div>
+                    <div class="stat-value text-warning">@Model.JobSeekingGraduates</div>
+                </div>
+                <div class="stat-icon bg-warning-subtle text-warning"><i class="bi bi-search"></i></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4 col-xxl-2">
+        <div class="stat-card accent-success">
+            <div class="d-flex justify-content-between align-items-start">
+                <div>
+                    <div class="stat-label">İstihdam Oranı</div>
+                    <div class="stat-value">%@Model.EmploymentRate</div>
+                </div>
+                <div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Grafikler -->
+<div class="row g-4 mb-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">
+                    <i class="bi bi-bar-chart-fill me-2"></i>Bölümlere Göre Mezun Dağılımı
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="departmentChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">
+                    <i class="bi bi-pie-chart-fill me-2"></i>Sektörlere Göre Çalışan Mezun Dağılımı
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="sectorChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">
+                    <i class="bi bi-graph-up me-2"></i>Yıllara Göre Mezun Sayısı
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="yearChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">
+                    <i class="bi bi-diagram-3-fill me-2"></i>İstihdam Durumuna Göre Mezun Dağılımı
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Son Kayıtlar -->
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">Son Eklenen Mezunlar</h6>
+                <a asp-controller="Graduates" asp-action="Index" class="btn btn-sm btn-outline-navy">Tümünü Gör</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Ad Soyad</th>
+                            <th>Bölüm</th>
+                            <th>Yıl</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.RecentGraduates.Any())
+                        {
+                            foreach (var grad in Model.RecentGraduates)
+                            {
+                                <tr>
+                                    <td>
+                                        <a asp-controller="Graduates" asp-action="Details" asp-route-id="@grad.Id" class="fw-semibold text-decoration-none text-navy">
+                                            @grad.FullName
+                                        </a>
+                                    </td>
+                                    <td>@grad.Department</td>
+                                    <td>@grad.GraduationYear</td>
+                                    <td>
+                                        <span class="badge @(grad.EmploymentStatus == "Çalışıyor" ? "bg-success" : grad.EmploymentStatus == "İş Arıyor" ? "bg-warning text-dark" : "bg-secondary")">
+                                            @grad.EmploymentStatus
+                                        </span>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-4">Henüz mezun kaydı bulunmuyor.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">Son Kariyer Hareketleri</h6>
+                <a asp-controller="CareerRecords" asp-action="Index" class="btn btn-sm btn-outline-navy">Tümünü Gör</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead>
+                        <tr>
+                            <th>Mezun</th>
+                            <th>Şirket</th>
+                            <th>Pozisyon</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.RecentCareerRecords.Any())
+                        {
+                            foreach (var rec in Model.RecentCareerRecords)
+                            {
+                                <tr>
+                                    <td class="fw-semibold">@rec.Graduate?.FullName</td>
+                                    <td>@rec.Company?.CompanyName</td>
+                                    <td>@rec.JobTitle</td>
+                                    <td>
+                                        @if (rec.IsCurrentJob)
+                                        {
+                                            <span class="badge bg-success">Aktif</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-light text-dark border">Geçmiş</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr><td colspan="4" class="text-center text-muted py-4">Henüz kariyer kaydı bulunmuyor.</td></tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="dashboardChartData" type="application/json">@Html.Raw(chartPayload)</script>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+    <script src="~/js/dashboard.js" asp-append-version="true"></script>
+}
