@@ -50,4 +50,11 @@ public static class AppConstants
         "Eğitim",
         "Sağlık"
     ];
+
+    public static readonly string[] TurkishCities =
+    [
+        "Adana", "Ankara", "Antalya", "Bursa", "Diyarbakır", "Eskişehir",
+        "Gaziantep", "İstanbul", "İzmir", "Kayseri", "Kocaeli", "Konya",
+        "Mersin", "Samsun", "Trabzon", "Uzaktan"
+    ];
 }

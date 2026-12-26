@@ -17,6 +17,8 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     public DbSet<Graduate> Graduates => Set<Graduate>();
     public DbSet<Company> Companies => Set<Company>();
     public DbSet<CareerRecord> CareerRecords => Set<CareerRecord>();
+    public DbSet<JobPosting> JobPostings => Set<JobPosting>();
+    public DbSet<JobApplication> JobApplications => Set<JobApplication>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
@@ -52,6 +54,30 @@ public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
                   .WithMany(co => co.CareerRecords)
                   .HasForeignKey(c => c.CompanyId)
                   .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<JobPosting>(entity =>
+        {
+            entity.HasOne(j => j.Company)
+                  .WithMany()
+                  .HasForeignKey(j => j.CompanyId)
+                  .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        builder.Entity<JobApplication>(entity =>
+        {
+            entity.HasIndex(a => new { a.JobPostingId, a.GraduateId })
+                  .IsUnique();
+
+            entity.HasOne(a => a.JobPosting)
+                  .WithMany(j => j.Applications)
+                  .HasForeignKey(a => a.JobPostingId)
+                  .OnDelete(DeleteBehavior.Cascade);
+
+            entity.HasOne(a => a.Graduate)
+                  .WithMany()
+                  .HasForeignKey(a => a.GraduateId)
+                  .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }

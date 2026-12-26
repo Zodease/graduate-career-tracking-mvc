@@ -60,6 +60,13 @@ public class Graduate
     [Display(Name = "LinkedIn Profili")]
     public string? LinkedInUrl { get; set; }
 
+    [Display(Name = "Mentor Olmak İstiyorum")]
+    public bool IsMentor { get; set; } = false;
+
+    [StringLength(300)]
+    [Display(Name = "Mentorluk Konuları")]
+    public string? MentorTopics { get; set; }
+
     [Display(Name = "Kayıt Tarihi")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
