@@ -12,7 +12,11 @@
         yearLabels = Model.YearLabels,
         yearCounts = Model.YearCounts,
         statusLabels = Model.StatusLabels,
-        statusCounts = Model.StatusCounts
+        statusCounts = Model.StatusCounts,
+        cityLabels = Model.CityLabels,
+        cityCounts = Model.CityCounts,
+        topCompanyLabels = Model.TopCompanyLabels,
+        topCompanyCounts = Model.TopCompanyCounts
     });
 }
 
@@ -143,6 +147,36 @@
             <div class="card-body">
                 <div class="chart-container">
                     <canvas id="statusChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">
+                    <i class="bi bi-geo-alt-fill me-2"></i>Şehirlere Göre Mezun Dağılımı
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="cityChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h6 class="fw-bold text-navy mb-0">
+                    <i class="bi bi-trophy-fill me-2"></i>En Çok İstihdam Sağlayan İlk 5 Şirket
+                </h6>
+            </div>
+            <div class="card-body">
+                <div class="chart-container">
+                    <canvas id="topCompanyChart"></canvas>
                 </div>
             </div>
         </div>

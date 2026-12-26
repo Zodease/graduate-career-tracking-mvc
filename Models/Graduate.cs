@@ -39,8 +39,7 @@ public class Graduate
     public int GraduationYear { get; set; }
 
     [Required(ErrorMessage = "Telefon numarası zorunludur.")]
-    [Phone(ErrorMessage = "Geçerli bir telefon numarası giriniz.")]
-    [RegularExpression(@"^[0-9\+\-\(\)\s]{10,20}$", ErrorMessage = "Telefon numarası 10-20 karakter arasında geçerli rakamlardan oluşmalıdır.")]
+    [RegularExpression(AppConstants.TurkishPhoneRegex, ErrorMessage = AppConstants.TurkishPhoneErrorMessage)]
     [StringLength(20)]
     [Display(Name = "Telefon")]
     public string Phone { get; set; } = string.Empty;
@@ -60,11 +59,11 @@ public class Graduate
     [Display(Name = "LinkedIn Profili")]
     public string? LinkedInUrl { get; set; }
 
-    [Display(Name = "Mentor Olmak İstiyorum")]
-    public bool IsMentor { get; set; } = false;
+    [Display(Name = "Mentorluk Verebilirim")]
+    public bool IsMentor { get; set; }
 
-    [StringLength(300)]
-    [Display(Name = "Mentorluk Konuları")]
+    [StringLength(250)]
+    [Display(Name = "Mentorluk Alanları / Not")]
     public string? MentorTopics { get; set; }
 
     [Display(Name = "Kayıt Tarihi")]

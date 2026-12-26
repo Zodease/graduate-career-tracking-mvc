@@ -8,7 +8,7 @@
         <div class="card login-portal-card border-0">
             <div class="auth-card-header">
                 <div class="auth-crest">
-                    <i class="bi bi-mortarboard-fill"></i>
+                    <img src="~/images/logo.svg" alt="Mezun Takip Logosu" style="width: 44px; height: 44px; object-fit: contain;" />
                 </div>
                 <h4 class="fw-bold mb-1">Mezun ve Kariyer Takip Sistemi</h4>
                 <p class="mb-0 small text-white-50">Üniversite Mezun Bilgi ve İstihdam Portalı</p>
@@ -92,7 +92,7 @@
                             <label asp-for="Phone" class="form-label fw-semibold small text-dark"></label>
                             <div class="input-group auth-input-group">
                                 <span class="input-group-text"><i class="bi bi-telephone"></i></span>
-                                <input asp-for="Phone" class="form-control" placeholder="05321234567" autocomplete="tel" />
+                                <input asp-for="Phone" class="form-control" placeholder="05321234567" maxlength="11" inputmode="numeric" pattern="05[0-9]{9}" autocomplete="tel" />
                             </div>
                             <span asp-validation-for="Phone" class="text-danger small"></span>
                         </div>
@@ -139,7 +139,13 @@
                             <label asp-for="City" class="form-label fw-semibold small text-dark"></label>
                             <div class="input-group auth-input-group">
                                 <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
-                                <input asp-for="City" class="form-control" placeholder="Örn: İstanbul" />
+                                <select asp-for="City" class="form-select">
+                                    <option value="">Şehir Seçiniz...</option>
+                                    @foreach (var city in AppConstants.TurkishCities)
+                                    {
+                                        <option value="@city">@city</option>
+                                    }
+                                </select>
                             </div>
                             <span asp-validation-for="City" class="text-danger small"></span>
                         </div>

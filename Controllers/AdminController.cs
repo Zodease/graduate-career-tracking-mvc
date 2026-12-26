@@ -75,6 +75,30 @@ public class AdminController : Controller
             .OrderByDescending(x => x.Count)
             .ToList();
 
+        // 5. Şehirlere göre mezun dağılımı
+        var cityStats = graduates
+            .GroupBy(g => string.IsNullOrWhiteSpace(g.City) ? "Belirtilmemiş" : g.City.Trim())
+            .Select(grp => new { Label = grp.Key, Count = grp.Count() })
+            .OrderByDescending(x => x.Count)
+            .ThenBy(x => x.Label)
+            .ToList();
+
+        // 6. En çok istihdam sağlayan ilk 5 şirket (aktif iş kayıtları üzerinden tekil mezun)
+        var activeCompanyRecords = await _context.CareerRecords
+            .AsNoTracking()
+            .Where(c => c.IsCurrentJob && c.Company != null)
+            .Select(c => new { c.GraduateId, CompanyName = c.Company!.CompanyName })
+            .Distinct()
+            .ToListAsync();
+
+        var topCompanyStats = activeCompanyRecords
+            .GroupBy(x => x.CompanyName)
+            .Select(grp => new { Label = grp.Key, Count = grp.Count() })
+            .OrderByDescending(x => x.Count)
+            .ThenBy(x => x.Label)
+            .Take(5)
+            .ToList();
+
         var recentGraduates = await _context.Graduates
             .AsNoTracking()
             .OrderByDescending(g => g.CreatedAt)
@@ -105,6 +129,10 @@ public class AdminController : Controller
             YearCounts = yearStats.Select(x => x.Count).ToList(),
             StatusLabels = statusStats.Select(x => x.Label).ToList(),
             StatusCounts = statusStats.Select(x => x.Count).ToList(),
+            CityLabels = cityStats.Select(x => x.Label).ToList(),
+            CityCounts = cityStats.Select(x => x.Count).ToList(),
+            TopCompanyLabels = topCompanyStats.Select(x => x.Label).ToList(),
+            TopCompanyCounts = topCompanyStats.Select(x => x.Count).ToList(),
             RecentGraduates = recentGraduates,
             RecentCareerRecords = recentCareers
         };

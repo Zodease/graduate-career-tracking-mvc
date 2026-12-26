@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using MezunKariyerTakip.Models;
 
 namespace MezunKariyerTakip.ViewModels;
 
@@ -24,9 +25,8 @@ public class RegisterViewModel
     public string Email { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Telefon numarası zorunludur.")]
-    [Phone(ErrorMessage = "Geçerli bir telefon numarası giriniz.")]
-    [RegularExpression(@"^[0-9\+\-\(\)\s]{10,20}$", ErrorMessage = "Telefon numarası 10-20 karakter arasında geçerli rakamlardan oluşmalıdır.")]
-    [StringLength(20, ErrorMessage = "Telefon numarası en fazla 20 karakter olabilir.")]
+    [RegularExpression(AppConstants.TurkishPhoneRegex, ErrorMessage = AppConstants.TurkishPhoneErrorMessage)]
+    [StringLength(11, MinimumLength = 11, ErrorMessage = AppConstants.TurkishPhoneErrorMessage)]
     [Display(Name = "Telefon")]
     public string Phone { get; set; } = string.Empty;
 

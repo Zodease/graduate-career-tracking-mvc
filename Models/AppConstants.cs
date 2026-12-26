@@ -29,12 +29,24 @@ public static class AppConstants
     [
         "Bilgisayar Mühendisliği",
         "Yazılım Mühendisliği",
+        "Yapay Zeka Mühendisliği",
         "Elektrik-Elektronik Mühendisliği",
         "Endüstri Mühendisliği",
         "Makine Mühendisliği",
+        "İnşaat Mühendisliği",
+        "Mekatronik Mühendisliği",
+        "Kimya Mühendisliği",
+        "Biyomedikal Mühendisliği",
         "Yönetim Bilişim Sistemleri",
         "İşletme",
-        "İktisat"
+        "İktisat",
+        "Maliye",
+        "Uluslararası Ticaret ve Lojistik",
+        "Mimarlık",
+        "İç Mimarlık",
+        "Hukuk",
+        "Psikoloji",
+        "Hemşirelik"
     ];
 
     public static readonly string[] Sectors =
@@ -51,10 +63,21 @@ public static class AppConstants
         "Sağlık"
     ];
 
+    public const string TurkishPhoneRegex = @"^05\d{9}$";
+    public const string TurkishPhoneErrorMessage = "Telefon numarası 05 ile başlamalı ve 11 haneli olmalıdır (Örn: 05321234567).";
+
     public static readonly string[] TurkishCities =
     [
-        "Adana", "Ankara", "Antalya", "Bursa", "Diyarbakır", "Eskişehir",
-        "Gaziantep", "İstanbul", "İzmir", "Kayseri", "Kocaeli", "Konya",
-        "Mersin", "Samsun", "Trabzon", "Uzaktan"
+        "Adana", "Adıyaman", "Afyonkarahisar", "Ağrı", "Amasya", "Ankara", "Antalya", "Artvin",
+        "Aydın", "Balıkesir", "Bilecik", "Bingöl", "Bitlis", "Bolu", "Burdur", "Bursa",
+        "Çanakkale", "Çankırı", "Çorum", "Denizli", "Diyarbakır", "Edirne", "Elazığ", "Erzincan",
+        "Erzurum", "Eskişehir", "Gaziantep", "Giresun", "Gümüşhane", "Hakkari", "Hatay", "Isparta",
+        "Mersin", "İstanbul", "İzmir", "Kars", "Kastamonu", "Kayseri", "Kırklareli", "Kırşehir",
+        "Kocaeli", "Konya", "Kütahya", "Malatya", "Manisa", "Kahramanmaraş", "Mardin", "Muğla",
+        "Muş", "Nevşehir", "Niğde", "Ordu", "Rize", "Sakarya", "Samsun", "Siirt",
+        "Sinop", "Sivas", "Tekirdağ", "Tokat", "Trabzon", "Tunceli", "Şanlıurfa", "Uşak",
+        "Van", "Yozgat", "Zonguldak", "Aksaray", "Bayburt", "Karaman", "Kırıkkale", "Batman",
+        "Şırnak", "Bartın", "Ardahan", "Iğdır", "Yalova", "Karabük", "Kilis", "Osmaniye",
+        "Düzce"
     ];
 }

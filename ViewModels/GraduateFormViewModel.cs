@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using MezunKariyerTakip.Models;
 
 namespace MezunKariyerTakip.ViewModels;
 
@@ -36,9 +37,8 @@ public class GraduateFormViewModel
     public int GraduationYear { get; set; } = DateTime.Now.Year;
 
     [Required(ErrorMessage = "Telefon numarası zorunludur.")]
-    [Phone(ErrorMessage = "Geçerli bir telefon numarası giriniz.")]
-    [RegularExpression(@"^[0-9\+\-\(\)\s]{10,20}$", ErrorMessage = "Telefon numarası 10-20 karakter arasında geçerli rakamlardan oluşmalıdır.")]
-    [StringLength(20)]
+    [RegularExpression(AppConstants.TurkishPhoneRegex, ErrorMessage = AppConstants.TurkishPhoneErrorMessage)]
+    [StringLength(11, MinimumLength = 11, ErrorMessage = AppConstants.TurkishPhoneErrorMessage)]
     [Display(Name = "Telefon")]
     public string Phone { get; set; } = string.Empty;
 

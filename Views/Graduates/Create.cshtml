@@ -68,7 +68,13 @@
 
                 <div class="col-md-6">
                     <label asp-for="City" class="form-label fw-semibold"></label>
-                    <input asp-for="City" class="form-control" placeholder="Örn: İstanbul" />
+                    <select asp-for="City" class="form-select">
+                        <option value="">Şehir Seçiniz...</option>
+                        @foreach (var city in AppConstants.TurkishCities)
+                        {
+                            <option value="@city">@city</option>
+                        }
+                    </select>
                     <span asp-validation-for="City" class="text-danger small"></span>
                 </div>
 

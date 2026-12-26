@@ -61,78 +61,76 @@ public static class SeedData
             await userManager.AddToRoleAsync(adminUser, AppConstants.RoleAdmin);
         }
 
-        // 3. Örnek Şirketler
-        if (!await context.Companies.AnyAsync())
+        // 3. Örnek Şirketler (Alanlara göre gerçek şirketler - eksik olanları ekle)
+        var realCompanies = new List<Company>
         {
-            var companies = new List<Company>
-            {
-                new()
-                {
-                    CompanyName = "ASELSAN",
-                    Sector = "Savunma Sanayi",
-                    City = "Ankara",
-                    Website = "https://www.aselsan.com",
-                    Description = "Savunma elektroniği, haberleşme ve radar sistemleri alanında lider teknoloji şirketi."
-                },
-                new()
-                {
-                    CompanyName = "Trendyol Tech",
-                    Sector = "E-Ticaret",
-                    City = "İstanbul",
-                    Website = "https://tech.trendyol.com",
-                    Description = "Yüksek ölçekli e-ticaret altyapısı ve yapay zeka çözümleri geliştiren teknoloji merkezi."
-                },
-                new()
-                {
-                    CompanyName = "Garanti BBVA Teknoloji",
-                    Sector = "Finans ve Bankacılık",
-                    City = "İstanbul",
-                    Website = "https://www.garantibbvateknoloji.com.tr",
-                    Description = "Dijital bankacılık, ödeme sistemleri ve finansal yazılım çözümleri."
-                },
-                new()
-                {
-                    CompanyName = "Turkcell Teknoloji",
-                    Sector = "Telekomünikasyon",
-                    City = "İstanbul",
-                    Website = "https://www.turkcell.com.tr",
-                    Description = "Telekomünikasyon, bulut bilişim ve büyük veri mühendisliği hizmetleri."
-                },
-                new()
-                {
-                    CompanyName = "SoftTech A.Ş.",
-                    Sector = "Yazılım ve Bilişim",
-                    City = "İstanbul",
-                    Website = "https://www.softtech.com.tr",
-                    Description = "Kurumsal yazılım geliştirme, mobil uygulamalar ve bulut dönüşüm projeleri."
-                },
-                new()
-                {
-                    CompanyName = "TUSAŞ",
-                    Sector = "Savunma Sanayi",
-                    City = "Ankara",
-                    Website = "https://www.tusas.com",
-                    Description = "Havacılık ve uzay sistemleri tasarım, geliştirme ve üretim merkezi."
-                },
-                new()
-                {
-                    CompanyName = "Enerjisa Üretim",
-                    Sector = "Enerji",
-                    City = "İzmir",
-                    Website = "https://www.enerjisauretim.com",
-                    Description = "Yenilenebilir enerji santralleri ve akıllı şebeke yönetimi."
-                },
-                new()
-                {
-                    CompanyName = "Logo Yazılım",
-                    Sector = "Yazılım ve Bilişim",
-                    City = "Kocaeli",
-                    Website = "https://www.logo.com.tr",
-                    Description = "Kurumsal kaynak planlama (ERP) ve iş yazılımları geliştiricisi."
-                }
-            };
+            // Savunma Sanayi
+            new() { CompanyName = "ASELSAN", Sector = "Savunma Sanayi", City = "Ankara", Website = "https://www.aselsan.com", Description = "Savunma elektroniği, haberleşme ve radar sistemleri alanında lider teknoloji şirketi." },
+            new() { CompanyName = "TUSAŞ", Sector = "Savunma Sanayi", City = "Ankara", Website = "https://www.tusas.com", Description = "Havacılık ve uzay sistemleri tasarım, geliştirme ve üretim merkezi." },
+            new() { CompanyName = "ROKETSAN", Sector = "Savunma Sanayi", City = "Ankara", Website = "https://www.roketsan.com.tr", Description = "Roket ve füze sistemleri tasarım ve üretim şirketi." },
+            new() { CompanyName = "HAVELSAN", Sector = "Savunma Sanayi", City = "Ankara", Website = "https://www.havelsan.com.tr", Description = "Komuta kontrol, simülasyon ve siber güvenlik çözümleri." },
+            new() { CompanyName = "STM", Sector = "Savunma Sanayi", City = "Ankara", Website = "https://www.stm.com.tr", Description = "Savunma teknolojileri mühendislik ve danışmanlık şirketi." },
 
-            context.Companies.AddRange(companies);
+            // Yazılım ve Bilişim
+            new() { CompanyName = "SoftTech A.Ş.", Sector = "Yazılım ve Bilişim", City = "İstanbul", Website = "https://www.softtech.com.tr", Description = "Kurumsal yazılım geliştirme, mobil uygulamalar ve bulut dönüşüm projeleri." },
+            new() { CompanyName = "Logo Yazılım", Sector = "Yazılım ve Bilişim", City = "Kocaeli", Website = "https://www.logo.com.tr", Description = "Kurumsal kaynak planlama (ERP) ve iş yazılımları geliştiricisi." },
+            new() { CompanyName = "Insider", Sector = "Yazılım ve Bilişim", City = "İstanbul", Website = "https://useinsider.com", Description = "Yapay zeka destekli çok kanallı müşteri deneyimi platformu." },
+            new() { CompanyName = "Peak Games", Sector = "Yazılım ve Bilişim", City = "İstanbul", Website = "https://peak.com", Description = "Küresel ölçekte mobil oyun geliştirme şirketi." },
+            new() { CompanyName = "OBSS Teknoloji", Sector = "Yazılım ve Bilişim", City = "İstanbul", Website = "https://obss.tech", Description = "Kurumsal yazılım, yapay zeka ve bulut çözümleri." },
+
+            // E-Ticaret
+            new() { CompanyName = "Trendyol Tech", Sector = "E-Ticaret", City = "İstanbul", Website = "https://tech.trendyol.com", Description = "Yüksek ölçekli e-ticaret altyapısı ve yapay zeka çözümleri geliştiren teknoloji merkezi." },
+            new() { CompanyName = "Hepsiburada", Sector = "E-Ticaret", City = "İstanbul", Website = "https://www.hepsiburada.com", Description = "Türkiye'nin önde gelen e-ticaret ve teknoloji platformu." },
+            new() { CompanyName = "Getir", Sector = "E-Ticaret", City = "İstanbul", Website = "https://getir.com", Description = "Hızlı teslimat ve perakende teknolojileri şirketi." },
+            new() { CompanyName = "Sahibinden.com", Sector = "E-Ticaret", City = "İstanbul", Website = "https://www.sahibinden.com", Description = "Online ilan ve e-ticaret platformu." },
+
+            // Finans ve Bankacılık
+            new() { CompanyName = "Garanti BBVA Teknoloji", Sector = "Finans ve Bankacılık", City = "İstanbul", Website = "https://www.garantibbvateknoloji.com.tr", Description = "Dijital bankacılık, ödeme sistemleri ve finansal yazılım çözümleri." },
+            new() { CompanyName = "Akbank Teknoloji", Sector = "Finans ve Bankacılık", City = "Kocaeli", Website = "https://www.akbank.com", Description = "Yeni nesil bankacılık ve finansal teknoloji geliştirme merkezi." },
+            new() { CompanyName = "İş Bankası (İşTech)", Sector = "Finans ve Bankacılık", City = "İstanbul", Website = "https://www.isbank.com.tr", Description = "Kurumsal bankacılık ve dijital finans altyapıları." },
+            new() { CompanyName = "Yapı Kredi Teknoloji", Sector = "Finans ve Bankacılık", City = "İstanbul", Website = "https://www.yapikrediteknoloji.com.tr", Description = "Finansal yazılım, mobil bankacılık ve veri analitiği." },
+
+            // Telekomünikasyon
+            new() { CompanyName = "Turkcell Teknoloji", Sector = "Telekomünikasyon", City = "İstanbul", Website = "https://www.turkcell.com.tr", Description = "Telekomünikasyon, bulut bilişim ve büyük veri mühendisliği hizmetleri." },
+            new() { CompanyName = "Türk Telekom", Sector = "Telekomünikasyon", City = "Ankara", Website = "https://www.turktelekom.com.tr", Description = "Sabit, mobil iletişim ve fiber altyapı hizmetleri." },
+            new() { CompanyName = "Vodafone Türkiye", Sector = "Telekomünikasyon", City = "İstanbul", Website = "https://www.vodafone.com.tr", Description = "Mobil iletişim ve dijital kurumsal çözümler." },
+
+            // Üretim ve Otomotiv
+            new() { CompanyName = "Ford Otosan", Sector = "Üretim ve Otomotiv", City = "Kocaeli", Website = "https://www.fordotosan.com.tr", Description = "Ticari araç üretimi, Ar-Ge ve otonom sürüş teknolojileri." },
+            new() { CompanyName = "TOFAŞ", Sector = "Üretim ve Otomotiv", City = "Bursa", Website = "https://www.tofas.com.tr", Description = "Otomotiv üretimi ve mühendislik geliştirme merkezi." },
+            new() { CompanyName = "Arçelik", Sector = "Üretim ve Otomotiv", City = "İstanbul", Website = "https://www.arcelikglobal.com", Description = "Küresel beyaz eşya, elektronik ve akıllı ev teknolojileri." },
+            new() { CompanyName = "Vestel", Sector = "Üretim ve Otomotiv", City = "Manisa", Website = "https://www.vestel.com.tr", Description = "Tüketici elektroniği, beyaz eşya ve mobilite çözümleri." },
+
+            // Enerji
+            new() { CompanyName = "Enerjisa Üretim", Sector = "Enerji", City = "İzmir", Website = "https://www.enerjisauretim.com", Description = "Yenilenebilir enerji santralleri ve akıllı şebeke yönetimi." },
+            new() { CompanyName = "TÜPRAŞ", Sector = "Enerji", City = "Kocaeli", Website = "https://www.tupras.com.tr", Description = "Enerji üretimi, rafinaj ve sürdürülebilir yakıt teknolojileri." },
+            new() { CompanyName = "Zorlu Enerji", Sector = "Enerji", City = "İstanbul", Website = "https://www.zorluenerji.com.tr", Description = "Jeotermal, rüzgar ve elektrikli araç şarj ağı çözümleri." },
+
+            // Danışmanlık
+            new() { CompanyName = "Deloitte Türkiye", Sector = "Danışmanlık", City = "İstanbul", Website = "https://www2.deloitte.com/tr", Description = "Denetim, vergi, kurumsal finansman ve teknoloji danışmanlığı." },
+            new() { CompanyName = "PwC Türkiye", Sector = "Danışmanlık", City = "İstanbul", Website = "https://www.pwc.com.tr", Description = "Bağımsız denetim, yönetim ve strateji danışmanlığı." },
+            new() { CompanyName = "EY Türkiye", Sector = "Danışmanlık", City = "İstanbul", Website = "https://www.ey.com/tr_tr", Description = "Kurumsal dönüşüm, risk ve finans danışmanlığı." },
+
+            // Eğitim
+            new() { CompanyName = "Bahçeşehir Üniversitesi", Sector = "Eğitim", City = "İstanbul", Website = "https://bau.edu.tr", Description = "Yükseköğretim, akademik araştırma ve teknoloji geliştirme." },
+            new() { CompanyName = "BilgeAdam Akademi", Sector = "Eğitim", City = "İstanbul", Website = "https://www.bilgeadam.com", Description = "Yazılım, veri bilimi ve kurumsal bilişim eğitimleri." },
+
+            // Sağlık
+            new() { CompanyName = "Acıbadem Sağlık Grubu", Sector = "Sağlık", City = "İstanbul", Website = "https://www.acibadem.com.tr", Description = "Özel sağlık hizmetleri ve medikal teknoloji yönetimi." },
+            new() { CompanyName = "Memorial Sağlık Grubu", Sector = "Sağlık", City = "İstanbul", Website = "https://www.memorial.com.tr", Description = "Hastane işletmeciliği ve sağlık bilişimi." }
+        };
+
+        var existingCompanyNames = await context.Companies
+            .Select(c => c.CompanyName)
+            .ToListAsync();
+        var existingSet = new HashSet<string>(existingCompanyNames, StringComparer.OrdinalIgnoreCase);
+        var missingCompanies = realCompanies
+            .Where(c => !existingSet.Contains(c.CompanyName))
+            .ToList();
+
+        if (missingCompanies.Count > 0)
+        {
+            context.Companies.AddRange(missingCompanies);
             await context.SaveChangesAsync();
         }
 
@@ -447,6 +445,105 @@ public static class SeedData
             if (careerSeed.Count > 0)
             {
                 context.CareerRecords.AddRange(careerSeed);
+                await context.SaveChangesAsync();
+            }
+        }
+
+        // 6. Örnek Mentorlar (Henüz mentor yoksa örnek mezunları mentor olarak işaretle)
+        if (!await context.Graduates.AnyAsync(g => g.IsMentor))
+        {
+            var mentorMap = new Dictionary<string, string>
+            {
+                ["2019010101"] = "Backend Geliştirme (.NET), Mikroservisler ve Teknik Mülakat Hazırlığı",
+                ["2019010102"] = "Gömülü Sistemler, Savunma Sanayi Staj ve Kariyer Yolculuğu",
+                ["2017010118"] = "Finans Teknolojileri, Açık Bankacılık ve Kıdemli Yazılım Kariyeri"
+            };
+
+            var candidates = await context.Graduates
+                .Where(g => mentorMap.Keys.Contains(g.StudentNumber))
+                .ToListAsync();
+
+            foreach (var grad in candidates)
+            {
+                grad.IsMentor = true;
+                grad.MentorTopics = mentorMap[grad.StudentNumber];
+            }
+
+            if (candidates.Count > 0)
+            {
+                await context.SaveChangesAsync();
+            }
+        }
+
+        // 7. Örnek İş ve Staj İlanları
+        if (!await context.JobPostings.AnyAsync())
+        {
+            var allCompanies = await context.Companies.ToListAsync();
+            Company? GetCo(string namePart) =>
+                allCompanies.FirstOrDefault(c => c.CompanyName.Contains(namePart, StringComparison.OrdinalIgnoreCase));
+
+            var trendyolCo = GetCo("Trendyol");
+            var aselsanCo = GetCo("ASELSAN");
+            var softtechCo = GetCo("SoftTech");
+            var garantiCo = GetCo("Garanti");
+
+            var sampleJobs = new List<JobPosting>();
+            if (trendyolCo != null)
+            {
+                sampleJobs.Add(new JobPosting
+                {
+                    Title = "Junior Backend Developer (.NET / Go)",
+                    CompanyId = trendyolCo.Id,
+                    Department = "Bilgisayar Mühendisliği",
+                    EmploymentType = "Tam Zamanlı",
+                    City = "İstanbul",
+                    Description = "Yüksek trafikli e-ticaret mikroservislerinde çalışacak, veri yapıları ve API geliştirme konusunda hevesli yeni mezun takım arkadaşları arıyoruz.",
+                    IsActive = true
+                });
+            }
+            if (aselsanCo != null)
+            {
+                sampleJobs.Add(new JobPosting
+                {
+                    Title = "Aday Mühendis / Uzun Dönem Stajyer",
+                    CompanyId = aselsanCo.Id,
+                    Department = "Elektrik-Elektronik Mühendisliği",
+                    EmploymentType = "Staj",
+                    City = "Ankara",
+                    Description = "Savunma elektroniği ve haberleşme sistemleri Ar-Ge projelerinde görev alacak son sınıf öğrencisi ve yeni mezunlar.",
+                    IsActive = true
+                });
+            }
+            if (softtechCo != null)
+            {
+                sampleJobs.Add(new JobPosting
+                {
+                    Title = "Full-Stack Yazılım Uzmanı (ASP.NET Core)",
+                    CompanyId = softtechCo.Id,
+                    Department = "Yazılım Mühendisliği",
+                    EmploymentType = "Uzaktan",
+                    City = "İstanbul",
+                    Description = "Kurumsal web uygulamaları, EF Core ve modern frontend teknolojileri ile ürün geliştirme süreçlerinde yer alacak mezunlar.",
+                    IsActive = true
+                });
+            }
+            if (garantiCo != null)
+            {
+                sampleJobs.Add(new JobPosting
+                {
+                    Title = "Veri Analitiği ve İş Zekası Uzman Yardımcısı",
+                    CompanyId = garantiCo.Id,
+                    Department = "Yönetim Bilişim Sistemleri",
+                    EmploymentType = "Tam Zamanlı",
+                    City = "İstanbul",
+                    Description = "Bankacılık veri ambarı, SQL raporlama ve iş zekası panelleri üzerine çalışacak yeni mezunlar.",
+                    IsActive = true
+                });
+            }
+
+            if (sampleJobs.Count > 0)
+            {
+                context.JobPostings.AddRange(sampleJobs);
                 await context.SaveChangesAsync();
             }
         }

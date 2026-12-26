@@ -12,7 +12,7 @@
         <div class="card login-portal-card border-0">
             <div class="auth-card-header">
                 <div class="auth-crest">
-                    <i class="bi bi-mortarboard-fill"></i>
+                    <img src="~/images/logo.svg" alt="Mezun Takip Logosu" style="width: 44px; height: 44px; object-fit: contain;" />
                 </div>
                 <h4 class="fw-bold mb-1">Mezun ve Kariyer Takip Sistemi</h4>
                 <p class="mb-0 small text-white-50">Üniversite Mezun Bilgi ve İstihdam Portalı</p>
@@ -185,6 +185,7 @@
                                 <input asp-for="RememberMe" class="form-check-input" />
                                 <label asp-for="RememberMe" class="form-check-label small text-secondary"></label>
                             </div>
+                            <a asp-action="ForgotPassword" class="small fw-semibold text-decoration-none">Şifremi Unuttum?</a>
                         </div>
 
                         <button type="submit"

@@ -102,7 +102,9 @@ public class GraduatePortalController : Controller
             Phone = graduate.Phone,
             EmploymentStatus = graduate.EmploymentStatus,
             City = graduate.City,
-            LinkedInUrl = graduate.LinkedInUrl
+            LinkedInUrl = graduate.LinkedInUrl,
+            IsMentor = graduate.IsMentor,
+            MentorTopics = graduate.MentorTopics
         };
 
         return View(model);
@@ -133,6 +135,8 @@ public class GraduatePortalController : Controller
         graduate.EmploymentStatus = model.EmploymentStatus;
         graduate.City = model.City.Trim();
         graduate.LinkedInUrl = string.IsNullOrWhiteSpace(model.LinkedInUrl) ? null : model.LinkedInUrl.Trim();
+        graduate.IsMentor = model.IsMentor;
+        graduate.MentorTopics = string.IsNullOrWhiteSpace(model.MentorTopics) ? null : model.MentorTopics.Trim();
 
         try
         {

@@ -9,7 +9,7 @@ document.addEventListener("DOMContentLoaded", function () {
         "#B8C9B8", "#607D68", "#A3B8A5", "#D1DDD0"
     ];
 
-    function renderChart(canvasId, type, labels, values, datasetLabel, useSingleColor) {
+    function renderChart(canvasId, type, labels, values, datasetLabel, useSingleColor, horizontal) {
         const canvas = document.getElementById(canvasId);
         if (!canvas) return;
 
@@ -26,6 +26,7 @@ document.addEventListener("DOMContentLoaded", function () {
             : labels.map((_, idx) => navyPalette[idx % navyPalette.length]);
 
         const isCartesian = type === "bar" || type === "line";
+        const isHorizontal = Boolean(horizontal && type === "bar");
 
         new Chart(canvas, {
             type: type,
@@ -43,6 +44,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 }]
             },
             options: {
+                indexAxis: isHorizontal ? "y" : "x",
                 responsive: true,
                 maintainAspectRatio: false,
                 plugins: {
@@ -57,27 +59,29 @@ document.addEventListener("DOMContentLoaded", function () {
                     }
                 },
                 scales: isCartesian ? {
-                    y: {
+                    y: isHorizontal ? {
+                        grid: { display: false }
+                    } : {
                         beginAtZero: true,
-                        ticks: {
-                            precision: 0
-                        },
-                        grid: {
-                            color: "rgba(0,0,0,0.05)"
-                        }
+                        ticks: { precision: 0 },
+                        grid: { color: "rgba(0,0,0,0.05)" }
                     },
-                    x: {
-                        grid: {
-                            display: false
-                        }
+                    x: isHorizontal ? {
+                        beginAtZero: true,
+                        ticks: { precision: 0 },
+                        grid: { color: "rgba(0,0,0,0.05)" }
+                    } : {
+                        grid: { display: false }
                     }
                 } : {}
             }
         });
     }
 
-    renderChart("departmentChart", "bar", chartData.departmentLabels, chartData.departmentCounts, "Mezun Sayısı", true);
-    renderChart("sectorChart", "doughnut", chartData.sectorLabels, chartData.sectorCounts, "Çalışan Mezun", false);
-    renderChart("yearChart", "line", chartData.yearLabels, chartData.yearCounts, "Mezun Sayısı", true);
-    renderChart("statusChart", "pie", chartData.statusLabels, chartData.statusCounts, "Mezun Sayısı", false);
+    renderChart("departmentChart", "bar", chartData.departmentLabels, chartData.departmentCounts, "Mezun Sayısı", true, false);
+    renderChart("sectorChart", "doughnut", chartData.sectorLabels, chartData.sectorCounts, "Çalışan Mezun", false, false);
+    renderChart("yearChart", "line", chartData.yearLabels, chartData.yearCounts, "Mezun Sayısı", true, false);
+    renderChart("statusChart", "pie", chartData.statusLabels, chartData.statusCounts, "Mezun Sayısı", false, false);
+    renderChart("cityChart", "bar", chartData.cityLabels, chartData.cityCounts, "Mezun Sayısı", false, false);
+    renderChart("topCompanyChart", "bar", chartData.topCompanyLabels, chartData.topCompanyCounts, "Aktif Çalışan Mezun", true, true);
 });

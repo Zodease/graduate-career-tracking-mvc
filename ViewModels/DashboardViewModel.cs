@@ -27,6 +27,12 @@ public class DashboardViewModel
     public List<string> StatusLabels { get; set; } = new();
     public List<int> StatusCounts { get; set; } = new();
 
+    public List<string> CityLabels { get; set; } = new();
+    public List<int> CityCounts { get; set; } = new();
+
+    public List<string> TopCompanyLabels { get; set; } = new();
+    public List<int> TopCompanyCounts { get; set; } = new();
+
     // Son eklenen kayıtlar
     public List<Graduate> RecentGraduates { get; set; } = new();
     public List<CareerRecord> RecentCareerRecords { get; set; } = new();

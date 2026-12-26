@@ -69,7 +69,17 @@
 
                 <div class="col-md-6">
                     <label asp-for="City" class="form-label fw-semibold"></label>
-                    <input asp-for="City" class="form-control" />
+                    <select asp-for="City" class="form-select">
+                        <option value="">Şehir Seçiniz...</option>
+                        @if (!string.IsNullOrWhiteSpace(Model.City) && !AppConstants.TurkishCities.Contains(Model.City))
+                        {
+                            <option value="@Model.City" selected>@Model.City</option>
+                        }
+                        @foreach (var city in AppConstants.TurkishCities)
+                        {
+                            <option value="@city">@city</option>
+                        }
+                    </select>
                     <span asp-validation-for="City" class="text-danger small"></span>
                 </div>
 

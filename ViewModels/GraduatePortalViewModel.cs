@@ -38,9 +38,8 @@ public class GraduateProfileEditViewModel
     public string FullName { get; set; } = string.Empty;
 
     [Required(ErrorMessage = "Telefon numarası zorunludur.")]
-    [Phone(ErrorMessage = "Geçerli bir telefon numarası giriniz.")]
-    [RegularExpression(@"^[0-9\+\-\(\)\s]{10,20}$", ErrorMessage = "Telefon numarası 10-20 karakter arasında geçerli rakamlardan oluşmalıdır.")]
-    [StringLength(20)]
+    [RegularExpression(AppConstants.TurkishPhoneRegex, ErrorMessage = AppConstants.TurkishPhoneErrorMessage)]
+    [StringLength(11, MinimumLength = 11, ErrorMessage = AppConstants.TurkishPhoneErrorMessage)]
     [Display(Name = "Telefon")]
     public string Phone { get; set; } = string.Empty;
 
@@ -58,6 +57,13 @@ public class GraduateProfileEditViewModel
     [StringLength(250)]
     [Display(Name = "LinkedIn Profili")]
     public string? LinkedInUrl { get; set; }
+
+    [Display(Name = "Gönüllü Mentorluk Verebilirim")]
+    public bool IsMentor { get; set; }
+
+    [StringLength(250)]
+    [Display(Name = "Mentorluk Alanları / Not")]
+    public string? MentorTopics { get; set; }
 }
 
 /// <summary>

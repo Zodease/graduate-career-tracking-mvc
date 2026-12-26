@@ -784,10 +784,10 @@ body {
 
 body { background: var(--sage-canvas); color: #29372F; }
 .sidebar {
-    background: linear-gradient(165deg, #344B40 0%, #405D4B 58%, #587763 100%);
+    background: linear-gradient(180deg, #103526 0%, #154230 58%, #1A4E39 100%);
     width: var(--sidebar-width);
     transition: width .26s ease, transform .26s ease;
-    box-shadow: 8px 0 28px rgba(36, 58, 44, .10);
+    box-shadow: 8px 0 28px rgba(16, 53, 38, .12);
 }
 .main-panel { transition: margin-left .26s ease; }
 .sidebar-collapse-btn {
@@ -801,8 +801,51 @@ body { background: var(--sage-canvas); color: #29372F; }
 .sidebar-header { gap: 10px; }
 .sidebar-brand { min-width: 0; }
 .sidebar-link { position: relative; border-radius: 10px; margin: 3px 0; padding: .78rem .9rem; }
-.sidebar-link.active { background: #EDF3EC; color: #344B40; box-shadow: inset 3px 0 0 #A9C0A9; }
+.sidebar-link.active { background: rgba(255, 255, 255, 0.14); color: #ffffff; box-shadow: inset 3px 0 0 #5AD09B; font-weight: 600; }
 .sidebar-link i { width: 21px; text-align: center; }
+
+.sidebar-footer {
+    padding: 0.75rem 1rem 1.25rem;
+    border-top: none;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.sidebar-campus-art {
+    margin-bottom: 0.55rem;
+    pointer-events: none;
+    user-select: none;
+}
+
+.sidebar-campus-svg {
+    width: 100%;
+    max-width: 215px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.34);
+}
+
+.sidebar-footer-title {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.78);
+    letter-spacing: 0.01em;
+    line-height: 1.3;
+}
+
+.sidebar-footer-motto {
+    font-size: 0.7rem;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.52);
+    margin-top: 0.2rem;
+}
+
+@media (max-height: 680px) {
+    .sidebar-campus-art {
+        display: none;
+    }
+}
 
 @media (min-width: 992px) {
     .app-wrapper.sidebar-collapsed .sidebar { width: 78px; }
@@ -840,12 +883,69 @@ body { background: var(--sage-canvas); color: #29372F; }
 .stat-icon { background: #E7EEE7; color: #496653; border-radius: 12px; }
 .table thead th { background: #EDF3EC; color: #344B40; border-bottom: 1px solid #DCE5DC; }
 .table tbody tr:hover { background: #F7F9F5; }
-.btn-navy { background: #496653; border-color: #496653; }
-.btn-navy:hover, .btn-navy:focus { background: #344B40; border-color: #344B40; }
-.btn-outline-navy { color: #496653; border-color: #718B78; }
-.btn-outline-navy:hover { background: #496653; border-color: #496653; }
-.text-navy { color: #496653 !important; }
-.bg-navy { background: #496653 !important; }
+.btn-navy { background: #196844; border-color: #196844; }
+.btn-navy:hover, .btn-navy:focus { background: #124E33; border-color: #124E33; }
+.btn-outline-navy { color: #196844; border-color: #718B78; }
+.btn-outline-navy:hover { background: #196844; border-color: #196844; }
+.text-navy { color: #154230 !important; }
+.bg-navy { background: #196844 !important; }
+
+/* Hero Welcome Banner */
+.hero-welcome-banner {
+    background: linear-gradient(115deg, #113828 0%, #19593E 55%, #247854 100%);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(17, 56, 40, 0.14);
+}
+
+.hero-welcome-title {
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.45rem;
+}
+
+.hero-welcome-subtitle {
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.82);
+    max-width: 520px;
+    margin-bottom: 1.15rem;
+}
+
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 50px;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(4px);
+}
+
+.hero-illustration-wrap {
+    width: 210px;
+    flex-shrink: 0;
+}
+
+.profile-avatar-circle {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #E2EFE7;
+    color: #154230;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
 .form-control:focus, .form-select:focus { border-color: #8FA995; box-shadow: 0 0 0 .2rem rgba(113,139,120,.16); }
 .dropdown-menu { border: 1px solid #E1E8DF !important; border-radius: 12px; box-shadow: 0 12px 30px rgba(43,65,49,.12) !important; }
 
