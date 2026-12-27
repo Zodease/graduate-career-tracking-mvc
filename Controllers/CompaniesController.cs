@@ -59,14 +59,16 @@ public class CompaniesController : Controller
             .OrderBy(c => c)
             .ToListAsync();
 
+        var trComparer = StringComparer.Create(new System.Globalization.CultureInfo("tr-TR"), false);
+
         var model = new CompanyFilterViewModel
         {
             SearchName = searchName,
             Sector = sector,
             City = city,
             Companies = companies,
-            Sectors = AppConstants.Sectors.Union(dbSectors).Distinct().OrderBy(x => x).ToList(),
-            Cities = dbCities
+            Sectors = AppConstants.Sectors.Union(dbSectors).Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().OrderBy(x => x, trComparer).ToList(),
+            Cities = AppConstants.TurkishCities.Union(dbCities).Where(x => !string.IsNullOrWhiteSpace(x)).Distinct().OrderBy(x => x, trComparer).ToList()
         };
 
         return View(model);

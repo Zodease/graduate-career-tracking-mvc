@@ -53,32 +53,13 @@
     </div>
 </div>
 
-<!-- Alan (Sektör) Bazlı Hızlı Kategori Seçimi -->
+<!-- Alan (Sektör) Bazlı Şirket Listesi -->
 @if (Model.Companies.Any() || !string.IsNullOrEmpty(Model.Sector))
 {
     var sectorGroups = Model.Companies
         .GroupBy(c => string.IsNullOrWhiteSpace(c.Sector) ? "Diğer" : c.Sector)
         .OrderBy(g => g.Key)
         .ToList();
-
-    <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
-        <a asp-action="Index"
-           asp-route-searchName="@Model.SearchName"
-           asp-route-city="@Model.City"
-           class="btn btn-sm @(string.IsNullOrEmpty(Model.Sector) ? "btn-navy" : "btn-outline-navy")">
-            Tümü (@Model.Companies.Count)
-        </a>
-        @foreach (var sec in Model.Sectors)
-        {
-            <a asp-action="Index"
-               asp-route-sector="@sec"
-               asp-route-searchName="@Model.SearchName"
-               asp-route-city="@Model.City"
-               class="btn btn-sm @(Model.Sector == sec ? "btn-navy" : "btn-outline-secondary")">
-                @sec
-            </a>
-        }
-    </div>
 
     @if (sectorGroups.Any())
     {
