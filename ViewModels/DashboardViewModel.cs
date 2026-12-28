@@ -36,4 +36,14 @@ public class DashboardViewModel
     // Son eklenen kayıtlar
     public List<Graduate> RecentGraduates { get; set; } = new();
     public List<CareerRecord> RecentCareerRecords { get; set; } = new();
+    public List<TopCompanySummary> TopCompanies { get; set; } = new();
+}
+
+public class TopCompanySummary
+{
+    public int Id { get; set; }
+    public string CompanyName { get; set; } = string.Empty;
+    public string Sector { get; set; } = string.Empty;
+    public string City { get; set; } = string.Empty;
+    public int GraduateCount { get; set; }
 }

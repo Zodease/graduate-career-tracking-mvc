@@ -12,48 +12,103 @@
     if (!string.IsNullOrWhiteSpace(grad.LinkedInUrl)) filledFields++;
     if (Model.CareerHistory.Any()) filledFields++;
     var completionRate = (int)Math.Round(filledFields / 7.0 * 100);
+    var ringCirc = 238.76;
+    var ringOff = ringCirc * (1.0 - Math.Clamp(completionRate, 0, 100) / 100.0);
+    var hasProfileInfo = !string.IsNullOrWhiteSpace(grad.Phone) && !string.IsNullOrWhiteSpace(grad.City);
+    var hasCareerHistory = Model.CareerHistory.Any();
 }
 
-<!-- Karşılama Banner'ı -->
-<div class="hero-welcome-banner mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
+<!-- Bento Hero Karşılama Kartı -->
+<div class="hero-forest-card p-4 p-md-5 mb-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-4">
     <div>
-        <h2 class="hero-welcome-title">Hoş Geldiniz, @grad.FullName 👋</h2>
-        <p class="hero-welcome-subtitle">
-            Mezun Kariyer Yönetim Paneli'ne hoş geldiniz. Profilinizi güncel tutarak kariyer fırsatlarını yakalayın.
+        <div class="bento-overline mb-2">MEZUN EKOSİSTEMİ &bull; KİŞİSEL PANEL</div>
+        <h2 class="font-display fw-bold mb-2" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">
+            Hoş Geldiniz, @grad.FullName
+        </h2>
+        <p class="small mb-3" style="color: rgba(255,255,255,0.75); max-width: 540px;">
+            Kariyer geçmişinizi güncel tutarak mezun ağında öne çıkın, partner şirketlerin iş &amp; staj ilanlarına kolayca başvurun.
         </p>
         <div class="d-flex flex-wrap gap-2">
-            <span class="hero-pill">
-                <i class="bi bi-clock"></i> Son Güncelleme: <strong>Bugün</strong>
-            </span>
-            <span class="hero-pill">
-                <i class="bi bi-pie-chart-fill"></i> Tamamlanma Oranı: <strong>%@completionRate</strong>
-            </span>
+            <a asp-action="AddCareer" class="btn btn-amber-cta btn-sm px-3 py-2">
+                <i class="bi bi-plus-lg me-1"></i>Kariyer Kaydı Ekle
+            </a>
+            <a asp-action="EditProfile" class="btn btn-sm px-3 py-2" style="background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);">
+                <i class="bi bi-pencil me-1"></i>Profili Güncelle
+            </a>
+            <a asp-controller="JobPostings" asp-action="Index" class="btn btn-sm px-3 py-2" style="background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2);">
+                <i class="bi bi-megaphone me-1"></i>İlanları Keşfet
+            </a>
         </div>
     </div>
-    <div class="hero-illustration-wrap d-none d-md-block" aria-hidden="true">
-        <svg viewBox="0 0 220 130" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-100 h-auto">
-            <circle cx="115" cy="65" r="52" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
-            <circle cx="115" cy="65" r="36" fill="rgba(255,255,255,0.08)" />
-            <!-- Mezun Silüeti & Kep -->
-            <path d="M115 22 L145 33 L115 44 L85 33 Z" fill="rgba(255,255,255,0.28)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" stroke-linejoin="round" />
-            <path d="M98 38 V48 C98 52 132 52 132 48 V38" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" />
-            <circle cx="115" cy="58" r="11" fill="rgba(255,255,255,0.22)" stroke="rgba(255,255,255,0.7)" stroke-width="1.2" />
-            <path d="M93 92 C93 78 103 73 115 73 C127 73 137 78 137 92" fill="rgba(255,255,255,0.16)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2" stroke-linecap="round" />
-            <!-- Yüzen Kariyer Kartları -->
-            <rect x="42" y="68" width="32" height="24" rx="5" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
-            <circle cx="51" cy="77" r="3.5" fill="rgba(255,255,255,0.55)" />
-            <line x1="58" y1="76" x2="68" y2="76" stroke="rgba(255,255,255,0.6)" stroke-width="1.4" stroke-linecap="round" />
-            <line x1="48" y1="84" x2="68" y2="84" stroke="rgba(255,255,255,0.4)" stroke-width="1.2" stroke-linecap="round" />
-            <!-- Sağ: Yükselen Grafik & Çanta -->
-            <rect x="150" y="48" width="34" height="26" rx="5" fill="rgba(255,255,255,0.14)" stroke="rgba(255,255,255,0.45)" stroke-width="1" />
-            <rect x="156" y="62" width="4" height="7" rx="1" fill="rgba(255,255,255,0.55)" />
-            <rect x="163" y="58" width="4" height="11" rx="1" fill="rgba(255,255,255,0.7)" />
-            <rect x="170" y="53" width="4" height="16" rx="1" fill="rgba(255,255,255,0.85)" />
-            <rect x="142" y="84" width="26" height="19" rx="4" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.6)" stroke-width="1.1" />
-            <path d="M150 84 V81 C150 80 151 79 152 79 H158 C159 79 160 80 160 81 V84" stroke="rgba(255,255,255,0.6)" stroke-width="1.1" />
-        </svg>
+
+    <div class="d-flex align-items-center gap-3 flex-shrink-0">
+        <div class="position-relative d-flex align-items-center justify-content-center" style="width: 96px; height: 96px;">
+            <svg width="96" height="96" viewBox="0 0 96 96" style="transform: rotate(-90deg);">
+                <defs>
+                    <linearGradient id="gradPortalRing" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#34D399" />
+                        <stop offset="100%" stop-color="#E59F3C" />
+                    </linearGradient>
+                </defs>
+                <circle cx="48" cy="48" r="38" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="8" />
+                <circle cx="48" cy="48" r="38" fill="none" stroke="url(#gradPortalRing)" stroke-width="8"
+                        stroke-linecap="round"
+                        stroke-dasharray="@ringCirc.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)"
+                        stroke-dashoffset="@ringOff.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture)" />
+            </svg>
+            <div class="position-absolute text-center">
+                <div class="font-display fw-bold small lh-1">%@completionRate</div>
+                <div style="font-size: 0.62rem; color: rgba(255,255,255,0.7);">Profil</div>
+            </div>
+        </div>
     </div>
 </div>
+
+@if (completionRate < 100)
+{
+    <!-- Yeni Mezunlar İçin İlk Adım Kontrol Listesi -->
+    <div class="onboarding-banner mb-4">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div>
+                <div class="bento-overline mb-1">İLK ADIM REHBERİ</div>
+                <h6 class="font-display fw-bold mb-0" style="color: #0A2E23;">Profilinizi %100'e Tamamlayın</h6>
+            </div>
+            <span class="bento-status-pill">%@completionRate Tamamlandı</span>
+        </div>
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="guide-step-card">
+                    <span class="guide-step-num">@(hasProfileInfo ? "✓" : "1")</span>
+                    <div>
+                        <div class="fw-bold small mb-1">İletişim &amp; LinkedIn</div>
+                        <p class="small text-muted mb-1">Şehir, telefon ve LinkedIn bilgilerinizi girin.</p>
+                        <a asp-action="EditProfile" class="guide-step-link">Bilgileri Güncelle <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="guide-step-card">
+                    <span class="guide-step-num">@(hasCareerHistory ? "✓" : "2")</span>
+                    <div>
+                        <div class="fw-bold small mb-1">Kariyer Geçmişi Ekleyin</div>
+                        <p class="small text-muted mb-1">Mevcut veya geçmiş iş deneyiminizi kaydedin.</p>
+                        <a asp-action="AddCareer" class="guide-step-link">Kariyer Ekle <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="guide-step-card">
+                    <span class="guide-step-num">3</span>
+                    <div>
+                        <div class="fw-bold small mb-1">Fırsatları Keşfedin</div>
+                        <p class="small text-muted mb-1">Size uygun iş &amp; staj ilanlarına göz atın.</p>
+                        <a asp-controller="JobPostings" asp-action="Index" class="guide-step-link">İlanlara Git <i class="bi bi-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
 
 <!-- Üst Özet Kartları -->
 <div class="row g-3 mb-4">

@@ -87,22 +87,38 @@ public class AdminController : Controller
         var activeCompanyRecords = await _context.CareerRecords
             .AsNoTracking()
             .Where(c => c.IsCurrentJob && c.Company != null)
-            .Select(c => new { c.GraduateId, CompanyName = c.Company!.CompanyName })
+            .Select(c => new
+            {
+                c.GraduateId,
+                c.CompanyId,
+                CompanyName = c.Company!.CompanyName,
+                Sector = c.Company.Sector,
+                City = c.Company.City
+            })
             .Distinct()
             .ToListAsync();
 
         var topCompanyStats = activeCompanyRecords
-            .GroupBy(x => x.CompanyName)
-            .Select(grp => new { Label = grp.Key, Count = grp.Count() })
-            .OrderByDescending(x => x.Count)
-            .ThenBy(x => x.Label)
+            .GroupBy(x => new { x.CompanyId, x.CompanyName, x.Sector, x.City })
+            .Select(grp => new TopCompanySummary
+            {
+                Id = grp.Key.CompanyId,
+                CompanyName = grp.Key.CompanyName,
+                Sector = grp.Key.Sector,
+                City = grp.Key.City,
+                GraduateCount = grp.Count()
+            })
+            .OrderByDescending(x => x.GraduateCount)
+            .ThenBy(x => x.CompanyName)
             .Take(5)
             .ToList();
 
         var recentGraduates = await _context.Graduates
             .AsNoTracking()
+            .Include(g => g.CareerRecords)
+                .ThenInclude(c => c.Company)
             .OrderByDescending(g => g.CreatedAt)
-            .Take(5)
+            .Take(8)
             .ToListAsync();
 
         var recentCareers = await _context.CareerRecords
@@ -131,8 +147,9 @@ public class AdminController : Controller
             StatusCounts = statusStats.Select(x => x.Count).ToList(),
             CityLabels = cityStats.Select(x => x.Label).ToList(),
             CityCounts = cityStats.Select(x => x.Count).ToList(),
-            TopCompanyLabels = topCompanyStats.Select(x => x.Label).ToList(),
-            TopCompanyCounts = topCompanyStats.Select(x => x.Count).ToList(),
+            TopCompanyLabels = topCompanyStats.Select(x => x.CompanyName).ToList(),
+            TopCompanyCounts = topCompanyStats.Select(x => x.GraduateCount).ToList(),
+            TopCompanies = topCompanyStats,
             RecentGraduates = recentGraduates,
             RecentCareerRecords = recentCareers
         };
