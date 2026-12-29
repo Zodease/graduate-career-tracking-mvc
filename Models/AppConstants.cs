@@ -51,16 +51,39 @@ public static class AppConstants
 
     public static readonly string[] Sectors =
     [
-        "Yazılım ve Bilişim",
-        "Finans ve Bankacılık",
-        "Savunma Sanayi",
-        "E-Ticaret",
-        "Üretim ve Otomotiv",
-        "Telekomünikasyon",
+        "Biyoteknoloji",
         "Danışmanlık",
-        "Enerji",
+        "Denizcilik",
+        "E-Ticaret",
         "Eğitim",
-        "Sağlık"
+        "Elektrik ve Elektronik",
+        "Enerji",
+        "Finans ve Bankacılık",
+        "Gıda ve Tarım",
+        "Havacılık ve Uzay",
+        "Hukuk",
+        "İnsan Kaynakları",
+        "İnşaat ve Gayrimenkul",
+        "Kamu ve Sivil Toplum",
+        "Kimya ve İlaç",
+        "Lojistik ve Taşımacılık",
+        "Madencilik ve Metalurji",
+        "Medya ve İletişim",
+        "Mimarlık ve Mühendislik",
+        "Oyun ve Eğlence",
+        "Pazarlama ve Reklam",
+        "Perakende ve Mağazacılık",
+        "Sağlık",
+        "Savunma Sanayi",
+        "Siber Güvenlik",
+        "Sigortacılık",
+        "Tekstil ve Hazır Giyim",
+        "Telekomünikasyon",
+        "Turizm ve Otelcilik",
+        "Üretim ve Otomotiv",
+        "Yapay Zeka ve Veri Bilimi",
+        "Yazılım ve Bilişim",
+        "Diğer"
     ];
 
     public const string TurkishPhoneRegex = @"^05\d{9}$";

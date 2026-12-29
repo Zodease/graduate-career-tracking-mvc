@@ -26,20 +26,21 @@ document.addEventListener("DOMContentLoaded", function () {
         const deleteForm = document.getElementById("deleteConfirmForm");
         const deleteMessage = document.getElementById("deleteConfirmMessage");
 
-        document.querySelectorAll("[data-delete-url]").forEach(function (button) {
-            button.addEventListener("click", function () {
-                const url = button.getAttribute("data-delete-url");
-                const message = button.getAttribute("data-delete-message") ||
-                    "Bu kaydı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.";
+        document.addEventListener("click", function (event) {
+            const button = event.target.closest("[data-delete-url]");
+            if (!button) return;
 
-                if (deleteForm && url) {
-                    deleteForm.setAttribute("action", url);
-                }
-                if (deleteMessage) {
-                    deleteMessage.textContent = message;
-                }
-                deleteModal.show();
-            });
+            const url = button.getAttribute("data-delete-url");
+            const message = button.getAttribute("data-delete-message") ||
+                "Bu kaydı silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.";
+
+            if (deleteForm && url) {
+                deleteForm.setAttribute("action", url);
+            }
+            if (deleteMessage) {
+                deleteMessage.textContent = message;
+            }
+            deleteModal.show();
         });
     }
 
@@ -125,4 +126,108 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
     }
+
+    // 6. Tüm tarayıcılarda yumuşak sayfa geçişi (Admin & Mezun Portalı)
+    const contentArea = document.querySelector(".content-area");
+    const prefersReducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (contentArea && !prefersReducedMotion) {
+        window.addEventListener("pageshow", function (event) {
+            if (event.persisted) {
+                contentArea.classList.remove("page-leaving");
+            }
+        });
+
+        document.addEventListener("click", function (event) {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+                return;
+            }
+
+            const link = event.target.closest("a[href]");
+            if (!link) return;
+
+            const href = link.getAttribute("href");
+            if (!href || href.startsWith("#") || href.startsWith("javascript:") || link.hasAttribute("download")) {
+                return;
+            }
+
+            const target = link.getAttribute("target");
+            if (target && target !== "_self") return;
+
+            if (link.origin !== window.location.origin) return;
+            if (link.href === window.location.href) return;
+
+            event.preventDefault();
+
+            if (link.classList.contains("sidebar-link")) {
+                document.querySelectorAll(".sidebar-link.active").forEach(function (el) {
+                    el.classList.remove("active");
+                });
+                link.classList.add("active");
+            }
+
+            contentArea.classList.add("page-leaving");
+
+            setTimeout(function () {
+                window.location.href = link.href;
+            }, 190);
+        });
+    }
+
+    // 7. Hızlı Arama & Komut Paleti (Ctrl+K / Cmd+K)
+    const quickNavModalEl = document.getElementById("quickNavModal");
+    const quickNavInput = document.getElementById("quickNavInput");
+    const quickNavItems = document.querySelectorAll("#quickNavList .quick-nav-item");
+
+    if (quickNavModalEl) {
+        const quickNavModal = new bootstrap.Modal(quickNavModalEl);
+
+        document.addEventListener("keydown", function (event) {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+                event.preventDefault();
+                quickNavModal.show();
+            }
+        });
+
+        quickNavModalEl.addEventListener("shown.bs.modal", function () {
+            if (quickNavInput) {
+                quickNavInput.value = "";
+                quickNavItems.forEach(function (item) {
+                    item.classList.remove("d-none");
+                });
+                quickNavInput.focus();
+            }
+        });
+
+        if (quickNavInput) {
+            quickNavInput.addEventListener("input", function () {
+                const term = quickNavInput.value.trim().toLocaleLowerCase("tr-TR");
+                quickNavItems.forEach(function (item) {
+                    const text = (item.textContent + " " + (item.getAttribute("data-keywords") || "")).toLocaleLowerCase("tr-TR");
+                    item.classList.toggle("d-none", term.length > 0 && !text.includes(term));
+                });
+            });
+        }
+    }
 });
+
+// 8. Global Bento Toast Bildirimi
+window.showBentoToast = function (message) {
+    let toastEl = document.getElementById("bentoGlobalToast");
+    if (!toastEl) {
+        toastEl = document.createElement("div");
+        toastEl.id = "bentoGlobalToast";
+        toastEl.className = "bento-toast";
+        toastEl.innerHTML = '<span class="bento-toast-dot"></span><span class="bento-toast-msg"></span>';
+        document.body.appendChild(toastEl);
+    }
+    const msgEl = toastEl.querySelector(".bento-toast-msg");
+    if (msgEl) msgEl.textContent = message;
+    toastEl.classList.add("show");
+    clearTimeout(window.__bentoToastTimer);
+    window.__bentoToastTimer = setTimeout(function () {
+        toastEl.classList.remove("show");
+    }, 3200);
+};
